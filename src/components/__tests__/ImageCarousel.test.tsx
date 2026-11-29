@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import ImageCarousel from '../ImageCarousel';
 
 // Mock next/image
@@ -42,7 +42,7 @@ describe('ImageCarousel Component', () => {
     const experienceBtn = screen.getByRole('link', { name: /Ver más sobre la experiencia/i });
     expect(experienceBtn).toHaveAttribute('href', '/experiencia');
 
-    // Validar las 3 tarjetas de acceso directo a las cápsulas de /experiencia
+    // Validar las tarjetas de acceso directo a las cápsulas de /experiencia
     const quienesSomosCapsule = screen.getByText('Quiénes Somos').closest('a');
     expect(quienesSomosCapsule).toHaveAttribute('href', '/experiencia#quienes-somos');
 
@@ -57,5 +57,21 @@ describe('ImageCarousel Component', () => {
       'href',
       '/experiencia#retiro-despertar/tigre-delta-minahasa'
     );
+  });
+
+  it('renders the home team carousel with the 5 team photos in the exact requested order', () => {
+    render(<ImageCarousel />);
+
+    const teamCarousel = screen.getByTestId('home-team-carousel');
+    const images = within(teamCarousel).getAllByRole('img');
+
+    expect(images).toHaveLength(5);
+    expect(images.map((img) => img.getAttribute('src'))).toEqual([
+      '/images/team/organizer-dani.jpeg',
+      '/images/team/facilitators-vero-nancy.jpeg',
+      '/images/team/facilitator-caro.jpg',
+      '/images/team/facilitator-vero.jpg',
+      '/images/team/facilitator-nancy.jpg',
+    ]);
   });
 });

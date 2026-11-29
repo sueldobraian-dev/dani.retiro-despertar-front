@@ -41,21 +41,16 @@ const BADGE_STYLES: Record<TeamBadgeVariant, { badgeBg: string; subtitleText: st
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'vero-nancy',
-    name: 'Vero & Nancy',
-    subtitle: 'Facilitadoras de Procesos & Armonización',
-    badgeText: 'Facilitadoras',
-    badgeVariant: 'emerald',
-    imageSrc: '/images/team/facilitators-vero-nancy.jpeg',
-    imageAlt: 'Facilitadoras: Vero y Nancy',
+    id: 'dani',
+    name: 'Dani',
+    subtitle: 'Daniela Belén García Cabrera',
+    badgeText: 'Organizadora & Facilitadora',
+    badgeVariant: 'purple',
+    imageSrc: '/images/team/organizer-dani.jpeg',
+    imageAlt: 'Organizadora y Facilitadora: Dani',
     paragraphs: [
       {
-        highlight: 'Verónica Laura Mora:',
-        text: 'Facilitadora de procesos de sanación y conciencia desde el enfoque cuántico y sistémico. Más de 9 años de experiencia en Constelaciones Familiares, LNT (Sanación Cuántica), Registros Akáshicos, Reiki y Tameana.',
-      },
-      {
-        highlight: 'Nancy Román:',
-        text: 'Guía espacios de conexión corporal y armonización emocional a través de Yoga, Flores de Bach y Reiki, sosteniendo el proceso desde la suavidad y el equilibrio entre cuerpo, emoción y energía.',
+        text: 'Licenciada en Administración, Profesora de Yoga y organizadora de Despertar. Este retiro nace de un proceso personal real: el deseo de compartir, con respeto y autenticidad, las herramientas que fueron claves en mi propio camino de despertar espiritual. Hoy acompaño tanto creando un espacio cuidado y profundamente humano como guiando prácticas de Yoga consciente para habitar el cuerpo, aquietar la mente y reconectar con tu energía vital.',
       },
     ],
   },
@@ -76,20 +71,40 @@ export const TEAM_MEMBERS: TeamMember[] = [
     ],
   },
   {
-    id: 'dani',
-    name: 'Dani',
-    subtitle: 'Daniela Belén García Cabrera',
-    badgeText: 'Organizadora',
-    badgeVariant: 'purple',
-    imageSrc: '/images/team/organizer-dani.jpeg',
-    imageAlt: 'Organizadora: Dani',
+    id: 'vero',
+    name: 'Vero',
+    subtitle: 'Verónica Laura Mora',
+    badgeText: 'Facilitadora',
+    badgeVariant: 'emerald',
+    imageSrc: '/images/team/facilitator-vero.jpg',
+    imageAlt: 'Facilitadora: Vero (Verónica Laura Mora)',
     paragraphs: [
       {
-        text: 'Licenciada en Administración y organizadora de Despertar. Este retiro nace de un proceso personal real: el deseo de compartir, con respeto y autenticidad, las herramientas que fueron claves en mi propio camino de despertar espiritual. Acompaño creando un espacio cuidado, coherente y profundamente humano.',
+        text: 'Facilitadora de procesos de sanación y conciencia desde el enfoque cuántico y sistémico. Más de 9 años de experiencia en Constelaciones Familiares, LNT (Sanación Cuántica), Registros Akáshicos, Reiki y Tameana.',
+      },
+    ],
+  },
+  {
+    id: 'nancy',
+    name: 'Nancy',
+    subtitle: 'Nancy Román',
+    badgeText: 'Facilitadora',
+    badgeVariant: 'emerald',
+    imageSrc: '/images/team/facilitator-nancy.jpg',
+    imageAlt: 'Facilitadora: Nancy (Nancy Román)',
+    paragraphs: [
+      {
+        text: 'Guía espacios de conexión corporal y armonización emocional a través de Yoga, Flores de Bach y Reiki, sosteniendo el proceso desde la suavidad y el equilibrio entre cuerpo, emoción y energía.',
       },
     ],
   },
 ];
+
+const GRID_COLS_BY_COUNT: Record<number, string> = {
+  2: 'grid-cols-1 md:grid-cols-2 max-w-5xl',
+  3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-6xl',
+  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl',
+};
 
 export function TeamMemberCard({ member }: { member: TeamMember }) {
   const variant = member.badgeVariant || 'emerald';
@@ -147,14 +162,17 @@ export default function QuienesSomosCapsule({
   members = TEAM_MEMBERS,
   memberIds,
 }: QuienesSomosCapsuleProps) {
-  const visibleMembers = memberIds
-    ? members.filter((m) => memberIds.includes(m.id))
+  const normalizedIds = memberIds
+    ? memberIds.flatMap((id) => (id === 'vero-nancy' ? ['vero', 'nancy'] : [id]))
+    : null;
+
+  const visibleMembers = normalizedIds
+    ? members.filter((m) => normalizedIds.includes(m.id))
     : members;
 
   const gridColsClass =
-    visibleMembers.length === 2
-      ? 'grid-cols-1 md:grid-cols-2 max-w-5xl'
-      : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-6xl';
+    GRID_COLS_BY_COUNT[visibleMembers.length] ||
+    'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-6xl';
 
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">

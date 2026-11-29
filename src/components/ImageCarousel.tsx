@@ -1,7 +1,18 @@
+'use client';
+
+import React, { useRef } from 'react';
 import { ExperienceImage } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Users, Trees, Waves, Sun, ChevronRight, Sparkles } from 'lucide-react';
+import {
+  Users,
+  Trees,
+  Waves,
+  Sun,
+  ChevronRight,
+  ChevronLeft,
+  Sparkles,
+} from 'lucide-react';
 
 interface CarouselItem extends ExperienceImage {
   href: string;
@@ -16,6 +27,56 @@ interface ExperienceCapsulePreview {
   icon: 'users' | 'trees' | 'waves' | 'sun';
   badge?: string;
 }
+
+export interface HomeTeamCarouselSlide {
+  id: string;
+  name: string;
+  role: string;
+  src: string;
+  alt: string;
+  imageScale?: number;
+  imageOrigin?: string;
+}
+
+export const HOME_TEAM_CAROUSEL_SLIDES: HomeTeamCarouselSlide[] = [
+  {
+    id: 'dani',
+    name: 'Dani',
+    role: 'Organizadora',
+    src: '/images/team/organizer-dani.jpeg',
+    alt: 'Dani - Organizadora de Retiro Despertar',
+  },
+  {
+    id: 'vero-nancy-juntas',
+    name: 'Vero & Nancy',
+    role: 'Facilitadoras',
+    src: '/images/team/facilitators-vero-nancy.jpeg',
+    alt: 'Vero y Nancy juntas - Facilitadoras',
+  },
+  {
+    id: 'caro',
+    name: 'Caro',
+    role: 'Facilitadora',
+    src: '/images/team/facilitator-caro.jpg',
+    alt: 'Caro - Facilitadora',
+    imageScale: 1.3,
+    imageOrigin: '28% 55%',
+  },
+  {
+    id: 'vero',
+    name: 'Vero',
+    role: 'Facilitadora',
+    src: '/images/team/facilitator-vero.jpg',
+    alt: 'Vero - Facilitadora',
+  },
+  {
+    id: 'nancy',
+    name: 'Nancy',
+    role: 'Facilitadora',
+    src: '/images/team/facilitator-nancy.jpg',
+    alt: 'Nancy - Facilitadora',
+  },
+];
 
 const EXPERIENCE_CAPSULE_PREVIEWS: ExperienceCapsulePreview[] = [
   {
@@ -89,6 +150,18 @@ const mockImages: CarouselItem[] = [
 ];
 
 export default function ImageCarousel() {
+  const teamScrollRef = useRef<HTMLDivElement>(null);
+
+  const handleTeamScroll = (direction: 'left' | 'right') => {
+    if (!teamScrollRef.current) return;
+    const { scrollLeft, clientWidth } = teamScrollRef.current;
+    const step = clientWidth * 0.75;
+    teamScrollRef.current.scrollTo({
+      left: direction === 'left' ? scrollLeft - step : scrollLeft + step,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section id="experiencia" className="py-16 bg-white border-y border-stone-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -131,7 +204,7 @@ export default function ImageCarousel() {
           ))}
         </div>
 
-        {/* Accesos directos a las 3 Cápsulas de /experiencia */}
+        {/* Sección: Conocé Nuestro Equipo y Sedes + Carrusel del Equipo */}
         <div className="mt-14 pt-12 border-t border-stone-100">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-100">
@@ -143,6 +216,75 @@ export default function ImageCarousel() {
             <p className="text-stone-600 text-sm sm:text-base mt-2">
               Elegí qué aspecto de la experiencia querés descubrir en profundidad:
             </p>
+          </div>
+
+          {/* Carrusel de Fotos del Equipo (Dani, Vero & Nancy juntas, Caro, Vero, Nancy) */}
+          <div className="mb-10">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                  Quiénes Sostienen el Espacio
+                </span>
+                <h4 className="text-xl font-serif font-bold text-stone-800">
+                  Nuestro Equipo
+                </h4>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleTeamScroll('left')}
+                  aria-label="Anterior foto del equipo"
+                  className="p-2 rounded-full border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 hover:text-stone-900 transition shadow-sm cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTeamScroll('right')}
+                  aria-label="Siguiente foto del equipo"
+                  className="p-2 rounded-full border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 hover:text-stone-900 transition shadow-sm cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={teamScrollRef}
+              data-testid="home-team-carousel"
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-3"
+            >
+              {HOME_TEAM_CAROUSEL_SLIDES.map((slide) => (
+                <Link
+                  key={slide.id}
+                  href="/experiencia#quienes-somos"
+                  className="flex-shrink-0 w-[68vw] sm:w-[240px] lg:w-[230px] snap-center group cursor-pointer"
+                >
+                  <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-stone-200/70 bg-stone-100">
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="(max-width: 640px) 70vw, 240px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      style={{
+                        transform: slide.imageScale ? `scale(${slide.imageScale})` : undefined,
+                        transformOrigin: slide.imageOrigin || 'center center',
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/10 to-transparent" />
+                    <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
+                      <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800/90 text-stone-50 backdrop-blur-sm">
+                        {slide.role}
+                      </span>
+                      <p className="font-serif font-bold text-stone-50 text-lg leading-tight mt-1">
+                        {slide.name}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
