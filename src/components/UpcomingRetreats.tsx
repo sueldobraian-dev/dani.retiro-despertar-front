@@ -151,7 +151,7 @@ export default function UpcomingRetreats() {
     const capitalizedMonth = month.charAt(0).toUpperCase() + month.slice(1);
 
     if (startDate.getMonth() === endDate.getMonth()) {
-      return `${startDay} y ${endDay} de ${capitalizedMonth} de ${year}`;
+      return `${startDay} al ${endDay} de ${capitalizedMonth} de ${year}`;
     }
 
     const endMonth = endDate.toLocaleDateString('es-ES', { month: 'long' });

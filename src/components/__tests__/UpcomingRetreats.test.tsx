@@ -74,6 +74,52 @@ describe('UpcomingRetreats Component', () => {
     expect(screen.getByText('Horas')).toBeInTheDocument();
   });
 
+  it('formats same-month date ranges using "al" in Próxima Fecha and Calendario de Retiros', async () => {
+    const mockRetreats = [
+      {
+        id: 'r-next',
+        title: 'Retiro Despertar - Edición Principal',
+        start_date: '2026-12-19',
+        end_date: '2026-12-21',
+        is_confirmed: true,
+        status_text: null,
+        max_capacity: 12,
+        locations: {
+          id: 'l1',
+          name: 'Complejo Minahasa',
+          address: 'Tigre, Delta',
+          maps_url: 'https://maps.google.com',
+          directions: null,
+        },
+      },
+      {
+        id: 'r-cal',
+        title: 'Retiro Despertar - Edición Verano',
+        start_date: '2027-01-15',
+        end_date: '2027-01-17',
+        is_confirmed: true,
+        status_text: null,
+        max_capacity: 12,
+        locations: {
+          id: 'l2',
+          name: 'Mar del Plata',
+          address: 'Costa Atlántica',
+          maps_url: 'https://maps.google.com',
+          directions: null,
+        },
+      },
+    ];
+
+    mockSelect.mockResolvedValueOnce({ data: mockRetreats, error: null });
+
+    render(<UpcomingRetreats />);
+
+    await waitFor(() => {
+      expect(screen.getByText('19 al 21 de Diciembre de 2026')).toBeInTheDocument();
+      expect(screen.getByText('15 al 17 de Enero de 2027')).toBeInTheDocument();
+    });
+  });
+
   it('renders error state when Supabase fetch fails', async () => {
     mockSelect.mockResolvedValueOnce({ data: null, error: new Error('Network error') });
 
