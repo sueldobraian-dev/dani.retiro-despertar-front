@@ -102,6 +102,26 @@ function CountdownTimer({ targetDate }: { targetDate: string }) {
   );
 }
 
+export function formatRetreatDate(start: string, end: string): string {
+  const startDate = new Date(`${start}T00:00:00`);
+  const endDate = new Date(`${end}T00:00:00`);
+
+  const startDay = startDate.getDate();
+  const endDay = endDate.getDate();
+  const month = startDate.toLocaleDateString('es-ES', { month: 'long' });
+  const year = startDate.getFullYear();
+
+  const capitalizedMonth = month.charAt(0).toUpperCase() + month.slice(1);
+
+  if (startDate.getMonth() === endDate.getMonth()) {
+    return `${startDay} al ${endDay} de ${capitalizedMonth} de ${year}`;
+  }
+
+  const endMonth = endDate.toLocaleDateString('es-ES', { month: 'long' });
+  const capitalizedEndMonth = endMonth.charAt(0).toUpperCase() + endMonth.slice(1);
+  return `${startDay} de ${capitalizedMonth} al ${endDay} de ${capitalizedEndMonth} de ${year}`;
+}
+
 export default function UpcomingRetreats() {
   const [retreats, setRetreats] = useState<Retreat[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -138,26 +158,6 @@ export default function UpcomingRetreats() {
   useEffect(() => {
     fetchRetreats();
   }, [fetchRetreats]);
-
-  const formatRetreatDate = (start: string, end: string) => {
-    const startDate = new Date(`${start}T00:00:00`);
-    const endDate = new Date(`${end}T00:00:00`);
-
-    const startDay = startDate.getDate();
-    const endDay = endDate.getDate();
-    const month = startDate.toLocaleDateString('es-ES', { month: 'long' });
-    const year = startDate.getFullYear();
-
-    const capitalizedMonth = month.charAt(0).toUpperCase() + month.slice(1);
-
-    if (startDate.getMonth() === endDate.getMonth()) {
-      return `${startDay} al ${endDay} de ${capitalizedMonth} de ${year}`;
-    }
-
-    const endMonth = endDate.toLocaleDateString('es-ES', { month: 'long' });
-    const capitalizedEndMonth = endMonth.charAt(0).toUpperCase() + endMonth.slice(1);
-    return `${startDay} de ${capitalizedMonth} al ${endDay} de ${capitalizedEndMonth} de ${year}`;
-  };
 
   const nextRetreat = retreats.find(r => r.is_confirmed) || null;
   const otherRetreats = nextRetreat ? retreats.filter(r => r.id !== nextRetreat.id) : retreats;

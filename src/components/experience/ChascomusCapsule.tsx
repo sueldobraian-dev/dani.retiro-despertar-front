@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { getGalleryUrl } from '@/lib/locationUrls';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { useLocationNextRetreat } from '@/hooks/useLocationNextRetreat';
 import ExperienceLocationCarousel from '@/components/experience/ExperienceLocationCarousel';
 import QuienesSomosCapsule from '@/components/experience/QuienesSomosCapsule';
 import PromoCouponsSection from '@/components/PromoCouponsSection';
@@ -286,6 +287,16 @@ export default function ChascomusCapsule({
   const [isTeamModalOpen, setIsTeamModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
+  const {
+    editionStatusBadge,
+    dateLabel: nextEditionDateLabel,
+    maxCapacity,
+  } = useLocationNextRetreat({
+    slug: 'retiro-despertar/chascomus-finca-los-coipos',
+    keywords: ['chascom', 'coipos'],
+    defaultMaxCapacity: 9,
+  });
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -332,10 +343,10 @@ export default function ChascomusCapsule({
           <div className="lg:col-span-2 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100/80 text-emerald-900">
-                Próxima Edición
+                {editionStatusBadge}
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/80 text-amber-900">
-                31 de Octubre & 1 de Noviembre
+                {nextEditionDateLabel}
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-800">
@@ -361,7 +372,7 @@ export default function ChascomusCapsule({
               </div>
               <div className="bg-stone-50 border border-stone-200/50 p-3 rounded-2xl">
                 <span className="block text-xs font-bold text-stone-800">Cupos Limitados</span>
-                <span className="text-[11px] text-stone-500">Máximo 9 personas</span>
+                <span className="text-[11px] text-stone-500">Máximo {maxCapacity} personas</span>
               </div>
             </div>
           </div>

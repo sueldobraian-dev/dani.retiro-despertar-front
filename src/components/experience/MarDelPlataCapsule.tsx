@@ -14,11 +14,21 @@ import {
   X,
 } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { useLocationNextRetreat } from '@/hooks/useLocationNextRetreat';
 import QuienesSomosCapsule from '@/components/experience/QuienesSomosCapsule';
 
 export default function MarDelPlataCapsule() {
   const [isTeamModalOpen, setIsTeamModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const {
+    editionStatusBadge,
+    dateLabel: nextEditionDateLabel,
+    shortDateLabel,
+  } = useLocationNextRetreat({
+    slug: 'retiro-despertar/mar-del-plata-acantilados',
+    keywords: ['mar del plata', 'acantilados', 'renacer', 'acanti'],
+  });
 
   useEffect(() => {
     setMounted(true);
@@ -43,7 +53,7 @@ export default function MarDelPlataCapsule() {
   }, [isTeamModalOpen]);
 
   const consultaWhatsAppUrl = getWhatsAppUrl(
-    'Hola! Quiero recibir novedades y consultar disponibilidad para la edición "REnacer, de niña a mujer" (19 al 21 de Marzo) en Acantilados, Mar del Plata.'
+    `Hola! Quiero recibir novedades y consultar disponibilidad para la edición "REnacer, de niña a mujer" (${nextEditionDateLabel}) en Acantilados, Mar del Plata.`
   );
 
   return (
@@ -54,10 +64,10 @@ export default function MarDelPlataCapsule() {
           <div className="lg:col-span-2 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100/80 text-emerald-900">
-                <Sun className="w-3.5 h-3.5 text-emerald-800" /> Nueva Sede • Mar del Plata
+                <Sun className="w-3.5 h-3.5 text-emerald-800" /> {editionStatusBadge} • Mar del Plata
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/80 text-amber-900">
-                <Calendar className="w-3.5 h-3.5 text-amber-800" /> 19 al 21 de Marzo
+                <Calendar className="w-3.5 h-3.5 text-amber-800" /> {nextEditionDateLabel}
               </span>
             </div>
 
@@ -81,7 +91,7 @@ export default function MarDelPlataCapsule() {
             {/* Detalles rápidos de la edición */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="bg-stone-50 border border-stone-200/50 p-3 rounded-2xl">
-                <span className="block text-xs font-bold text-stone-800">19 al 21 Marzo</span>
+                <span className="block text-xs font-bold text-stone-800">{shortDateLabel}</span>
                 <span className="text-[11px] text-stone-500">3 días / 2 noches</span>
               </div>
               <div className="bg-stone-50 border border-stone-200/50 p-3 rounded-2xl">

@@ -15,6 +15,37 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+vi.mock('@/lib/supabase', () => ({
+  supabase: {
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({
+        gte: vi.fn(() => ({
+          order: vi.fn().mockResolvedValue({
+            data: [
+              {
+                id: 'r-feb',
+                title: 'Retiro Despertar - Edición Verano',
+                start_date: '2027-02-13',
+                end_date: '2027-02-14',
+                is_confirmed: true,
+                status_text: null,
+                max_capacity: 9,
+                locations: {
+                  id: 'loc-chascomus',
+                  name: 'Finca los Coipos',
+                  address: 'Chascomús, Buenos Aires',
+                  gallery_url: '#retiro-despertar/chascomus-finca-los-coipos',
+                },
+              },
+            ],
+            error: null,
+          }),
+        })),
+      })),
+    })),
+  },
+}));
+
 vi.mock('@/components/experience/ExperienceLocationCarousel', () => ({
   default: () => <div data-testid="location-carousel">Carousel Mock</div>,
 }));
