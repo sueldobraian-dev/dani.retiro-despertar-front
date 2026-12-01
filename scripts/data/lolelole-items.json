@@ -1,0 +1,145 @@
+[
+  {
+    "id": "6116",
+    "searchCode": "6116",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "SET Top + Calza Larga 6116",
+    "shortDesc": "set-calza-larga",
+    "color": "Choco",
+    "size": "L",
+    "folder": "6116-choco"
+  },
+  {
+    "id": "A67",
+    "searchCode": "A67",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Calza corta DOT UltraSoft A67",
+    "shortDesc": "calza-corta-dot",
+    "color": "Lunar",
+    "size": "L",
+    "folder": "a67-dot-lunar"
+  },
+  {
+    "id": "2054",
+    "searchCode": "2054",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Top DOT UltraSoft 2054",
+    "shortDesc": "top-dot",
+    "color": "Lunar",
+    "size": "L",
+    "folder": "2054-dot-lunar"
+  },
+  {
+    "id": "62018",
+    "searchCode": "62018",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "TOP UltraSoft 62018",
+    "shortDesc": "top",
+    "color": "Blue",
+    "size": "M",
+    "folder": "62018-blue"
+  },
+  {
+    "id": "62018",
+    "searchCode": "62018",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "TOP UltraSoft 62018",
+    "shortDesc": "top",
+    "color": "Ivory",
+    "size": "L",
+    "folder": "62018-ivory"
+  },
+  {
+    "id": "7080",
+    "searchCode": "7080",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Vestido UltraSoft 7080",
+    "shortDesc": "vestido",
+    "color": "Ivory",
+    "size": "L",
+    "folder": "7080-ivory"
+  },
+  {
+    "id": "42006",
+    "searchCode": "42006",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Remera Soft Confortline 42006",
+    "shortDesc": "remera-soft",
+    "color": "Blanco",
+    "size": "L",
+    "folder": "42006-blanco"
+  },
+  {
+    "id": "7135",
+    "searchCode": "7135",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Saco Jacket Ultrasoft 7135",
+    "shortDesc": "saco-jacket",
+    "color": "Beige",
+    "size": "L",
+    "folder": "7135-beige"
+  },
+  {
+    "id": "S/C-L1",
+    "searchCode": "4549",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "SET Lunar Top + Calza corta 4549",
+    "shortDesc": "set-lunar",
+    "color": "Choco",
+    "size": "M",
+    "folder": "4549-choco"
+  },
+  {
+    "id": "9313",
+    "searchCode": "9313",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Leggins UltraSoft 9313 (con frunce invisible)",
+    "shortDesc": "leggins",
+    "color": "Coffee",
+    "size": "L",
+    "folder": "9313-coffee"
+  },
+  {
+    "id": "2054",
+    "searchCode": "2054",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "TOP UltraSoft 2054",
+    "shortDesc": "top",
+    "color": "Verde Sage",
+    "size": "M",
+    "folder": "2054-verde-sage"
+  },
+  {
+    "id": "2054",
+    "searchCode": "2054",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "TOP UltraSoft 2054",
+    "shortDesc": "top",
+    "color": "Blanco",
+    "size": "L",
+    "folder": "2054-blanco"
+  },
+  {
+    "id": "A67",
+    "searchCode": "A67",
+    "brand": "LOLELOLE",
+    "purchaseDate": "2026-11-24",
+    "description": "Calza corta UltraSoft A67",
+    "shortDesc": "calza-corta",
+    "color": "Gris",
+    "size": "L",
+    "folder": "a67-gris"
+  }
+]

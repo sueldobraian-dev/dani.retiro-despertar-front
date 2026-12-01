@@ -1,0 +1,579 @@
+{
+  "generatedAt": "2026-11-30T01:00:10.411Z",
+  "brand": "K-Lipso",
+  "sourceUrl": "https://klipso.com.ar/",
+  "summary": {
+    "totalRows": 13,
+    "uniqueCodes": 11,
+    "foundCodes": 9,
+    "notFoundCodes": 2,
+    "totalImagesDownloaded": 74
+  },
+  "items": [
+    {
+      "id": "T0257",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Pantalon plisado con elastico",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/pantalon-mila/",
+      "storeTitle": "PANTALON MILA",
+      "sku": "T0257*",
+      "wholesalePriceArs": 35500,
+      "regularPriceArs": 35500,
+      "availableColors": [
+        "beige",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-beige-pantalon-plisado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-negro-pantalon-plisado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0257-surtido-pantalon-plisado-01.jpg"
+      ],
+      "imagesByColor": {
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0257-marron-pantalon-plisado-06.jpg"
+        ],
+        "beige": [
+          "/images/indumentaria/catalogo/k-lipso-t0257-beige-pantalon-plisado-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-t0257-negro-pantalon-plisado-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-t0257-surtido-pantalon-plisado-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257_MARR-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257_MARR-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257_MARR-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257_MARR-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257-MARRON-DELANTERO_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257-MARRON-ESPALDA_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257-BEIGE-DELANTERO_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257-NEGRO-DELANTERO_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0257-CORRECCION_web.jpg"
+      ],
+      "notes": null
+    },
+    {
+      "id": "Z0423",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Musculosa cuello redondo",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/musculosa-felicia/",
+      "storeTitle": "MUSCULOSA FELICIA",
+      "sku": "Z0423*",
+      "wholesalePriceArs": 15500,
+      "regularPriceArs": 15500,
+      "availableColors": [
+        "blanco",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-blanco-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-negro-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0423-surtido-musculosa-cuello-redondo-01.jpg"
+      ],
+      "imagesByColor": {
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0423-marron-musculosa-cuello-redondo-06.jpg"
+        ],
+        "blanco": [
+          "/images/indumentaria/catalogo/k-lipso-z0423-blanco-musculosa-cuello-redondo-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-z0423-negro-musculosa-cuello-redondo-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-z0423-surtido-musculosa-cuello-redondo-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423_MARR-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423_MARR-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423_MARR-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423_MARR-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423-MARRON-DELANTERO_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423-MARRON-ESPALDA_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423-BLANCO-DELANTERO_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423-NEGRO-DELANTERO_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0423_web.jpg"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R0805",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 2,
+      "description": "Musculosa cuello marinero",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/camisa-basilea/",
+      "storeTitle": "CAMISA BASILEA",
+      "sku": "R0805*",
+      "wholesalePriceArs": 24900,
+      "regularPriceArs": 24900,
+      "availableColors": [
+        "blanco",
+        "celeste",
+        "negro",
+        "beige-oscuro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r0805-surtido-musculosa-marinera-01.jpg"
+      ],
+      "imagesByColor": {
+        "blanco": [
+          "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r0805-blanco-musculosa-marinera-05.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-r0805-surtido-musculosa-marinera-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_BLA-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_BLA-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_BLA-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_BLA-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_BLA-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R0805_web.jpg"
+      ],
+      "notes": "En la tienda figura con título CAMISA BASILEA (SKU R0805*). Corresponde a 2 unidades en tu planilla."
+    },
+    {
+      "id": "T0237",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 2,
+      "description": "Pantalon con volado en cintura",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/pantalon-ainara/",
+      "storeTitle": "PANTALON AINARA",
+      "sku": "T0237*",
+      "wholesalePriceArs": 34500,
+      "regularPriceArs": 34500,
+      "availableColors": [
+        "blanco",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-07.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-marron-pantalon-volado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-negro-pantalon-volado-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-t0237-surtido-pantalon-volado-01.jpg"
+      ],
+      "imagesByColor": {
+        "blanco": [
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-06.jpg",
+          "/images/indumentaria/catalogo/k-lipso-t0237-blanco-pantalon-volado-07.jpg"
+        ],
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-t0237-marron-pantalon-volado-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-t0237-negro-pantalon-volado-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-t0237-surtido-pantalon-volado-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237_BLA-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237_BLA-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237_BLA-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237_BLA-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237_BLA-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237-BLANCO_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237-BLANCO_espalda_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237-CORRECCION_MARRON_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237-NEGRO_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/T0237-CORRECCION_web.jpg"
+      ],
+      "notes": "Corresponde a 2 unidades en tu planilla."
+    },
+    {
+      "id": "J0311",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "(PROMO) Vestido corto, manga",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/promo-vestido-melara/",
+      "storeTitle": "(PROMO) VESTIDO MELARA",
+      "sku": "J0311*",
+      "wholesalePriceArs": 44500,
+      "regularPriceArs": 44500,
+      "availableColors": [
+        "blanco",
+        "negro",
+        "beige-claro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0311-surtido-vestido-corto-01.jpg"
+      ],
+      "imagesByColor": {
+        "beige-claro": [
+          "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0311-beige-claro-vestido-corto-05.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-j0311-surtido-vestido-corto-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311_BLA-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311_BLA-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311_BLA-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311_BLA-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311_BLA-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0311-correccion_web.jpg"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R0903",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Musculosa escote V breteles",
+      "colorSizeNote": "Único/Surtido",
+      "status": "not_found",
+      "productUrl": null,
+      "storeTitle": null,
+      "sku": null,
+      "wholesalePriceArs": null,
+      "regularPriceArs": null,
+      "availableColors": [],
+      "primaryImage": null,
+      "images": [],
+      "imagesByColor": {},
+      "sourceImageUrls": [],
+      "notes": "Sin resultados de búsqueda actualmente en klipso.com.ar."
+    },
+    {
+      "id": "K0989",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Blusa con frunces",
+      "colorSizeNote": "Único/Surtido",
+      "status": "not_found",
+      "productUrl": null,
+      "storeTitle": null,
+      "sku": null,
+      "wholesalePriceArs": null,
+      "regularPriceArs": null,
+      "availableColors": [],
+      "primaryImage": null,
+      "images": [],
+      "imagesByColor": {},
+      "sourceImageUrls": [],
+      "notes": "Sin resultados de búsqueda actualmente en klipso.com.ar."
+    },
+    {
+      "id": "Z0458",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Musculosa cuello redondo",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/remera-alondra/",
+      "storeTitle": "REMERA ALONDRA",
+      "sku": "Z0458*",
+      "wholesalePriceArs": 11900,
+      "regularPriceArs": 11900,
+      "availableColors": [
+        "blanco",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-blanco-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-negro-musculosa-cuello-redondo-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-z0458-surtido-musculosa-cuello-redondo-01.jpg"
+      ],
+      "imagesByColor": {
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-z0458-marron-musculosa-cuello-redondo-06.jpg"
+        ],
+        "blanco": [
+          "/images/indumentaria/catalogo/k-lipso-z0458-blanco-musculosa-cuello-redondo-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-z0458-negro-musculosa-cuello-redondo-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-z0458-surtido-musculosa-cuello-redondo-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458_MARR-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458_MARR-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458_MARR-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458_MARR-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458-MARRON_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458-MARRON_espalda_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458-BLANCO_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458-NEGRO_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/Z0458_web.jpg"
+      ],
+      "notes": "En la tienda figura con título REMERA ALONDRA (SKU Z0458*)."
+    },
+    {
+      "id": "J0374",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "(PROMO) Pantalon elastico",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/pantalon-gia/",
+      "storeTitle": "(PROMO) PANTALON TENCEL GIA",
+      "sku": "J0374*",
+      "wholesalePriceArs": 19900,
+      "regularPriceArs": 28500,
+      "availableColors": [
+        "blanco",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-marron-pantalon-elastico-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-negro-pantalon-elastico-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0374-surtido-pantalon-elastico-01.jpg"
+      ],
+      "imagesByColor": {
+        "blanco": [
+          "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0374-blanco-pantalon-elastico-05.jpg"
+        ],
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-j0374-marron-pantalon-elastico-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-j0374-negro-pantalon-elastico-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-j0374-surtido-pantalon-elastico-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374_BLA-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374_BLA-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374_BLA-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374-BLANCO_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374-BLANCO_espalda_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374-MARRON_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374-NEGRO1_delantero_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/J0374_web.jpg"
+      ],
+      "notes": null
+    },
+    {
+      "id": "R1004",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "Musculosa breteles finos",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/musculosa-maren/",
+      "storeTitle": "MUSCULOSA MAREN",
+      "sku": "R1004*",
+      "wholesalePriceArs": 24900,
+      "regularPriceArs": 24900,
+      "availableColors": [
+        "amarillo-claro",
+        "marron",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-07.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-marron-musculosa-breteles-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-negro-musculosa-breteles-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-r1004-surtido-musculosa-breteles-01.jpg"
+      ],
+      "imagesByColor": {
+        "amarillo-claro": [
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-06.jpg",
+          "/images/indumentaria/catalogo/k-lipso-r1004-amarillo-claro-musculosa-breteles-07.jpg"
+        ],
+        "marron": [
+          "/images/indumentaria/catalogo/k-lipso-r1004-marron-musculosa-breteles-01.jpg"
+        ],
+        "negro": [
+          "/images/indumentaria/catalogo/k-lipso-r1004-negro-musculosa-breteles-01.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-r1004-surtido-musculosa-breteles-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004_BEI-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004_BEI-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004_BEI-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004_BEI-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004_BEI-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004-AMARILLO_delantero_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004-AMARILLO_espalda_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004-MARRON_delantero_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004-NEGRO_delantero_web_2x3.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/10/R1004-CORRECCION_web.jpg"
+      ],
+      "notes": null
+    },
+    {
+      "id": "J0309",
+      "brand": "K-Lipso",
+      "purchaseDate": "2026-11-25",
+      "unitsPurchased": 1,
+      "description": "(PROMO) Short denim, roturas",
+      "colorSizeNote": "Único/Surtido",
+      "status": "found",
+      "productUrl": "https://klipso.com.ar/producto/promo-shorts-denim-minori/",
+      "storeTitle": "(PROMO) SHORTS DENIM MINORI",
+      "sku": "J0309*",
+      "wholesalePriceArs": 22900,
+      "regularPriceArs": 22900,
+      "availableColors": [
+        "celeste",
+        "negro"
+      ],
+      "primaryImage": "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-01.jpg",
+      "images": [
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-01.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-02.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-03.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-04.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-05.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-06.jpg",
+        "/images/indumentaria/catalogo/k-lipso-j0309-surtido-short-denim-01.jpg"
+      ],
+      "imagesByColor": {
+        "celeste": [
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-01.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-02.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-03.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-04.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-05.jpg",
+          "/images/indumentaria/catalogo/k-lipso-j0309-celeste-short-denim-06.jpg"
+        ],
+        "surtido": [
+          "/images/indumentaria/catalogo/k-lipso-j0309-surtido-short-denim-01.jpg"
+        ]
+      },
+      "sourceImageUrls": [
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-1_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-2_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-3_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-4_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-5_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309_CEL-6_web.jpg",
+        "https://klipso.com.ar/wp-content/uploads/2026/11/J0309-correccion_web.jpg"
+      ],
+      "notes": null
+    }
+  ]
+}

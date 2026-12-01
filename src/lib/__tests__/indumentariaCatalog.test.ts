@@ -1,0 +1,189 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import catalogData from '@/data/indumentaria/catalog.json';
+import {
+  addItemToCart,
+  buildIndumentariaWhatsAppMessage,
+  buildIndumentariaWhatsAppUrl,
+  CART_STORAGE_KEY,
+  DEFAULT_FILTERS,
+  filterAndSortCatalog,
+  getAvailableSizes,
+  getCartTotals,
+  loadCartFromStorage,
+  removeItemFromCart,
+  saveCartToStorage,
+  updateCartItemQuantity,
+} from '@/lib/indumentariaCatalog';
+import type { IndumentariaCatalog, IndumentariaItem } from '@/types/indumentaria';
+
+const catalog = catalogData as IndumentariaCatalog;
+const items = catalog.items;
+
+const itemStock1 = items.find((i) => i.id === 'lolelole-6116-choco-l')!;
+const itemStock2 = items.find((i) => i.id === 'k-lipso-r0805')!;
+const itemNoPhotos = items.find((i) => !i.hasPhotos)!;
+
+describe('indumentariaCatalog filters and sorting', () => {
+  it('filters by accent-insensitive search across name, code, brand, and color', () => {
+    const byCode = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, search: 't0257' });
+    expect(byCode.map((i) => i.id)).toEqual(['k-lipso-t0257']);
+
+    const byAccent = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, search: 'pantalon' });
+    expect(byAccent.length).toBeGreaterThanOrEqual(3);
+    expect(byAccent.every((i) => i.name.toLowerCase().includes('pantalón'))).toBe(true);
+
+    const byColor = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, search: 'verde sage' });
+    expect(byColor.map((i) => i.id)).toEqual(['lolelole-2054-verde-sage-m']);
+  });
+
+  it('filters by line, category, brand, size, and onlyWithPhotos', () => {
+    const yogaOnly = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, line: 'yoga' });
+    expect(yogaOnly).toHaveLength(13);
+
+    const bohoTops = filterAndSortCatalog(items, {
+      ...DEFAULT_FILTERS,
+      line: 'boho',
+      category: 'tops',
+    });
+    expect(bohoTops.every((i) => i.line === 'boho' && i.category === 'tops')).toBe(true);
+    expect(bohoTops.length).toBeGreaterThan(0);
+
+    const loleSizeM = filterAndSortCatalog(items, {
+      ...DEFAULT_FILTERS,
+      brand: 'lolelole',
+      size: 'M',
+    });
+    expect(loleSizeM.every((i) => i.brandSlug === 'lolelole' && i.size === 'M')).toBe(true);
+    expect(loleSizeM.length).toBe(3);
+
+    const withPhotos = filterAndSortCatalog(items, {
+      ...DEFAULT_FILTERS,
+      onlyWithPhotos: true,
+    });
+    expect(withPhotos).toHaveLength(21);
+    expect(withPhotos.every((i) => i.hasPhotos)).toBe(true);
+  });
+
+  it('sorts featured with photographed items first, plus price-asc, price-desc, and name-asc', () => {
+    const featured = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'featured' });
+    const firstNoPhotoIdx = featured.findIndex((i) => !i.hasPhotos);
+    expect(firstNoPhotoIdx).toBe(21);
+    expect(featured.slice(0, firstNoPhotoIdx).every((i) => i.hasPhotos)).toBe(true);
+
+    const priceAsc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'price-asc' });
+    expect(priceAsc[0].priceArs).toBeLessThanOrEqual(priceAsc[1].priceArs);
+    expect(priceAsc[0].priceArs).toBe(24990);
+
+    const priceDesc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'price-desc' });
+    expect(priceDesc[0].priceArs).toBeGreaterThanOrEqual(priceDesc[1].priceArs);
+    expect(priceDesc[0].priceArs).toBe(138302);
+
+    const nameAsc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'name-asc' });
+    expect(nameAsc[0].name.localeCompare(nameAsc[1].name, 'es')).toBeLessThanOrEqual(0);
+  });
+
+  it('returns available sizes in predictable order', () => {
+    expect(getAvailableSizes(items)).toEqual(['M', 'L', 'Único']);
+  });
+});
+
+describe('indumentariaCatalog cart and localStorage persistence', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('adds items, caps quantities to stock, updates, removes, and computes totals', () => {
+    let cart = addItemToCart([], itemStock1, 1);
+    expect(cart).toHaveLength(1);
+    expect(cart[0].quantity).toBe(1);
+
+    // Stock is 1, attempting to add more keeps quantity at 1
+    cart = addItemToCart(cart, itemStock1, 2);
+    expect(cart[0].quantity).toBe(1);
+
+    // Item with stock 2 allows 2 units
+    cart = addItemToCart(cart, itemStock2, 1);
+    cart = updateCartItemQuantity(cart, itemStock2.id, 5);
+    expect(cart.find((c) => c.item.id === itemStock2.id)?.quantity).toBe(2);
+
+    const totals = getCartTotals(cart);
+    expect(totals.distinctItems).toBe(2);
+    expect(totals.totalItems).toBe(3);
+    expect(totals.totalPriceArs).toBe(itemStock1.priceArs + itemStock2.priceArs * 2);
+
+    // Decrementing to 0 removes the item
+    cart = updateCartItemQuantity(cart, itemStock1.id, 0);
+    expect(cart).toHaveLength(1);
+
+    // Invalid/negative quantity add is ignored
+    const zeroStockItem: IndumentariaItem = { ...itemNoPhotos, stock: 0 };
+    expect(addItemToCart(cart, zeroStockItem, 1)).toEqual(cart);
+    expect(addItemToCart(cart, itemStock1, -3)).toEqual(cart);
+
+    cart = removeItemFromCart(cart, itemStock2.id);
+    expect(cart).toHaveLength(0);
+  });
+
+  it('persists cart to localStorage, clamps restored stock, ignores unknown IDs, and recovers from bad JSON', () => {
+    const cart = addItemToCart(addItemToCart([], itemStock1, 1), itemStock2, 2);
+    saveCartToStorage(cart);
+
+    const restored = loadCartFromStorage(items);
+    expect(restored).toHaveLength(2);
+    expect(restored[0].item.id).toBe(itemStock1.id);
+    expect(restored[1].quantity).toBe(2);
+
+    // Tampered storage with unknown ID and excessive quantity
+    window.localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify([
+        { id: 'non-existent', quantity: 3 },
+        { id: itemStock1.id, quantity: 99 },
+        { id: itemStock2.id, quantity: -1 },
+      ])
+    );
+    const sanitized = loadCartFromStorage(items);
+    expect(sanitized).toHaveLength(1);
+    expect(sanitized[0].item.id).toBe(itemStock1.id);
+    expect(sanitized[0].quantity).toBe(1);
+
+    // Corrupted JSON
+    window.localStorage.setItem(CART_STORAGE_KEY, '{invalid-json');
+    expect(loadCartFromStorage(items)).toEqual([]);
+  });
+});
+
+describe('indumentariaCatalog WhatsApp dispatch formatting', () => {
+  it('builds plain-text message and encoded wa.me URL for punto común and visita a domicilio', () => {
+    const cart = addItemToCart(addItemToCart([], itemStock1, 1), itemStock2, 2);
+
+    const messagePuntoComun = buildIndumentariaWhatsAppMessage(cart, {
+      deliveryPreference: 'punto-comun',
+    });
+    expect(messagePuntoComun).toContain('SET Top + Calza Larga 6116');
+    expect(messagePuntoComun).toContain('Cód. 6116');
+    expect(messagePuntoComun).toContain('Cód. R0805');
+    expect(messagePuntoComun).toContain('x2');
+    expect(messagePuntoComun).toContain('Modalidad preferida: Punto de encuentro en común');
+    expect(messagePuntoComun).toContain('Total estimado (3 prendas):');
+
+    const urlDomicilio = buildIndumentariaWhatsAppUrl(cart, {
+      deliveryPreference: 'domicilio',
+      customerName: 'Sofía',
+      notes: 'La Plata centro, después de las 18hs',
+    });
+
+    expect(urlDomicilio).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    const decoded = decodeURIComponent(urlDomicilio.split('?text=')[1]);
+    expect(decoded).toContain('Modalidad preferida: Visita a domicilio');
+    expect(decoded).toContain('Nombre: Sofía');
+    expect(decoded).toContain('Zona / Comentarios: La Plata centro, después de las 18hs');
+  });
+
+  it('returns a fallback inquiry message when cart is empty', () => {
+    const emptyMsg = buildIndumentariaWhatsAppMessage([], {
+      deliveryPreference: 'punto-comun',
+    });
+    expect(emptyMsg).toContain('Despierta indumentaria holística');
+  });
+});

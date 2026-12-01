@@ -1,0 +1,1529 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-11-30T02:14:11.799Z",
+  "currency": "ARS",
+  "cloudinary": {
+    "baseFolder": "despierta-indumentaria",
+    "urlTemplate": "https://res.cloudinary.com/{cloudName}/image/upload/{transformations}/{publicId}",
+    "transformations": {
+      "card": "f_auto,q_auto,w_600,c_limit",
+      "detail": "f_auto,q_auto,w_1600,c_limit",
+      "thumbnail": "f_auto,q_auto,w_320,c_limit"
+    }
+  },
+  "brands": [
+    {
+      "slug": "lolelole",
+      "name": "LOLELOLE",
+      "itemCount": 13,
+      "unitCount": 13,
+      "photoCount": 41
+    },
+    {
+      "slug": "taj-mahal",
+      "name": "TAJ MAHAL",
+      "itemCount": 7,
+      "unitCount": 10,
+      "photoCount": 0
+    },
+    {
+      "slug": "k-lipso",
+      "name": "K-Lipso",
+      "itemCount": 11,
+      "unitCount": 15,
+      "photoCount": 74
+    }
+  ],
+  "categories": [
+    {
+      "slug": "sets",
+      "label": "Sets",
+      "itemCount": 2
+    },
+    {
+      "slug": "calzas",
+      "label": "Calzas y Leggins",
+      "itemCount": 3
+    },
+    {
+      "slug": "tops",
+      "label": "Tops y Musculosas",
+      "itemCount": 11
+    },
+    {
+      "slug": "vestidos",
+      "label": "Vestidos",
+      "itemCount": 4
+    },
+    {
+      "slug": "remeras-y-blusas",
+      "label": "Remeras y Blusas",
+      "itemCount": 4
+    },
+    {
+      "slug": "abrigos",
+      "label": "Abrigos",
+      "itemCount": 1
+    },
+    {
+      "slug": "polleras",
+      "label": "Polleras",
+      "itemCount": 2
+    },
+    {
+      "slug": "pantalones",
+      "label": "Pantalones",
+      "itemCount": 3
+    },
+    {
+      "slug": "shorts",
+      "label": "Shorts",
+      "itemCount": 1
+    }
+  ],
+  "summary": {
+    "totalItems": 31,
+    "totalUnits": 38,
+    "itemsWithPhotos": 21,
+    "itemsPendingPhotos": 10,
+    "totalPhotos": 115
+  },
+  "items": [
+    {
+      "id": "lolelole-6116-choco-l",
+      "code": "6116",
+      "supplierCode": "6116",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "SET Top + Calza Larga 6116",
+      "category": "sets",
+      "color": "Choco",
+      "size": "L",
+      "variantLabel": "Choco, L",
+      "stock": 1,
+      "priceArs": 123001,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-6116-choco-set-calza-larga-01",
+        "fileName": "lolelole-6116-choco-set-calza-larga-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-6116-choco-set-calza-larga-01",
+          "fileName": "lolelole-6116-choco-set-calza-larga-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-6116-choco-set-calza-larga-02",
+          "fileName": "lolelole-6116-choco-set-calza-larga-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-6116-choco-set-calza-larga-03",
+          "fileName": "lolelole-6116-choco-set-calza-larga-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 3)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-a67-lunar-l",
+      "code": "A67",
+      "supplierCode": "A67",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Calza corta DOT UltraSoft A67",
+      "category": "calzas",
+      "color": "Lunar",
+      "size": "L",
+      "variantLabel": "Lunar, L",
+      "stock": 1,
+      "priceArs": 71400,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-a67-lunar-calza-corta-dot-01",
+        "fileName": "lolelole-a67-lunar-calza-corta-dot-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-01",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-02",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-03",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 3)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-04",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-04.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 4)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-05",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-05.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 5)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-06",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-06.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 6)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-07",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-07.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 7)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-08",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-08.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 8)"
+        },
+        {
+          "publicId": "lolelole-a67-lunar-calza-corta-dot-09",
+          "fileName": "lolelole-a67-lunar-calza-corta-dot-09.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 9)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-2054-lunar-l",
+      "code": "2054",
+      "supplierCode": "2054",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Top DOT UltraSoft 2054",
+      "category": "tops",
+      "color": "Lunar",
+      "size": "L",
+      "variantLabel": "Lunar, L",
+      "stock": 1,
+      "priceArs": 63601,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-2054-lunar-top-dot-01",
+        "fileName": "lolelole-2054-lunar-top-dot-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-2054-lunar-top-dot-01",
+          "fileName": "lolelole-2054-lunar-top-dot-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-2054-lunar-top-dot-02",
+          "fileName": "lolelole-2054-lunar-top-dot-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-2054-lunar-top-dot-03",
+          "fileName": "lolelole-2054-lunar-top-dot-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 3)"
+        },
+        {
+          "publicId": "lolelole-2054-lunar-top-dot-04",
+          "fileName": "lolelole-2054-lunar-top-dot-04.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 4)"
+        },
+        {
+          "publicId": "lolelole-2054-lunar-top-dot-05",
+          "fileName": "lolelole-2054-lunar-top-dot-05.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 5)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-62018-blue-m",
+      "code": "62018",
+      "supplierCode": "62018",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "TOP UltraSoft 62018",
+      "category": "tops",
+      "color": "Blue",
+      "size": "M",
+      "variantLabel": "Blue, M",
+      "stock": 1,
+      "priceArs": 60001,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-62018-blue-top-01",
+        "fileName": "lolelole-62018-blue-top-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-62018-blue-top-01",
+          "fileName": "lolelole-62018-blue-top-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 1)"
+        },
+        {
+          "publicId": "lolelole-62018-blue-top-02",
+          "fileName": "lolelole-62018-blue-top-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 2)"
+        },
+        {
+          "publicId": "lolelole-62018-blue-top-03",
+          "fileName": "lolelole-62018-blue-top-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 3)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-62018-ivory-l",
+      "code": "62018",
+      "supplierCode": "62018",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "TOP UltraSoft 62018",
+      "category": "tops",
+      "color": "Ivory",
+      "size": "L",
+      "variantLabel": "Ivory, L",
+      "stock": 1,
+      "priceArs": 60001,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-62018-ivory-top-01",
+        "fileName": "lolelole-62018-ivory-top-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-62018-ivory-top-01",
+          "fileName": "lolelole-62018-ivory-top-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-62018-ivory-top-02",
+          "fileName": "lolelole-62018-ivory-top-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 2)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-7080-ivory-l",
+      "code": "7080",
+      "supplierCode": "7080",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Vestido UltraSoft 7080",
+      "category": "vestidos",
+      "color": "Ivory",
+      "size": "L",
+      "variantLabel": "Ivory, L",
+      "stock": 1,
+      "priceArs": 98102,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-7080-ivory-vestido-01",
+        "fileName": "lolelole-7080-ivory-vestido-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Vestido UltraSoft 7080 - Ivory, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-7080-ivory-vestido-01",
+          "fileName": "lolelole-7080-ivory-vestido-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Vestido UltraSoft 7080 - Ivory, L (foto 1)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-42006-blanco-l",
+      "code": "42006",
+      "supplierCode": "42006",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Remera Soft Confortline 42006",
+      "category": "remeras-y-blusas",
+      "color": "Blanco",
+      "size": "L",
+      "variantLabel": "Blanco, L",
+      "stock": 1,
+      "priceArs": 48600,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "lolelole-7135-beige-l",
+      "code": "7135",
+      "supplierCode": "7135",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Saco Jacket Ultrasoft 7135",
+      "category": "abrigos",
+      "color": "Beige",
+      "size": "L",
+      "variantLabel": "Beige, L",
+      "stock": 1,
+      "priceArs": 60900,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-7135-beige-saco-jacket-01",
+        "fileName": "lolelole-7135-beige-saco-jacket-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-7135-beige-saco-jacket-01",
+          "fileName": "lolelole-7135-beige-saco-jacket-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-7135-beige-saco-jacket-02",
+          "fileName": "lolelole-7135-beige-saco-jacket-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-7135-beige-saco-jacket-03",
+          "fileName": "lolelole-7135-beige-saco-jacket-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 3)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-4549-choco-m",
+      "code": "S/C-L1",
+      "supplierCode": "4549",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "SET Lunar Top + Calza corta 4549",
+      "category": "sets",
+      "color": "Choco",
+      "size": "M",
+      "variantLabel": "Choco, M",
+      "stock": 1,
+      "priceArs": 138302,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-4549-choco-set-lunar-01",
+        "fileName": "lolelole-4549-choco-set-lunar-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-4549-choco-set-lunar-01",
+          "fileName": "lolelole-4549-choco-set-lunar-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
+        },
+        {
+          "publicId": "lolelole-4549-choco-set-lunar-02",
+          "fileName": "lolelole-4549-choco-set-lunar-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 2)"
+        },
+        {
+          "publicId": "lolelole-4549-choco-set-lunar-03",
+          "fileName": "lolelole-4549-choco-set-lunar-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 3)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-9313-coffee-l",
+      "code": "9313",
+      "supplierCode": "9313",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Leggins UltraSoft 9313 (con frunce invisible)",
+      "category": "calzas",
+      "color": "Coffee",
+      "size": "L",
+      "variantLabel": "Coffee, L",
+      "stock": 1,
+      "priceArs": 84000,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-9313-coffee-leggins-01",
+        "fileName": "lolelole-9313-coffee-leggins-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-9313-coffee-leggins-01",
+          "fileName": "lolelole-9313-coffee-leggins-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-9313-coffee-leggins-02",
+          "fileName": "lolelole-9313-coffee-leggins-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 2)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-2054-verde-sage-m",
+      "code": "2054",
+      "supplierCode": "2054",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "TOP UltraSoft 2054",
+      "category": "tops",
+      "color": "Verde Sage",
+      "size": "M",
+      "variantLabel": "Verde Sage, M",
+      "stock": 1,
+      "priceArs": 60001,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-2054-verde-sage-top-01",
+        "fileName": "lolelole-2054-verde-sage-top-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-2054-verde-sage-top-01",
+          "fileName": "lolelole-2054-verde-sage-top-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
+        },
+        {
+          "publicId": "lolelole-2054-verde-sage-top-02",
+          "fileName": "lolelole-2054-verde-sage-top-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 2)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-2054-blanco-l",
+      "code": "2054",
+      "supplierCode": "2054",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "TOP UltraSoft 2054",
+      "category": "tops",
+      "color": "Blanco",
+      "size": "L",
+      "variantLabel": "Blanco, L",
+      "stock": 1,
+      "priceArs": 60001,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-2054-blanco-top-01",
+        "fileName": "lolelole-2054-blanco-top-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-2054-blanco-top-01",
+          "fileName": "lolelole-2054-blanco-top-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-2054-blanco-top-02",
+          "fileName": "lolelole-2054-blanco-top-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-2054-blanco-top-03",
+          "fileName": "lolelole-2054-blanco-top-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 3)"
+        },
+        {
+          "publicId": "lolelole-2054-blanco-top-04",
+          "fileName": "lolelole-2054-blanco-top-04.webp",
+          "format": "webp",
+          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 4)"
+        }
+      ]
+    },
+    {
+      "id": "lolelole-a67-gris-l",
+      "code": "A67",
+      "supplierCode": "A67",
+      "brand": "LOLELOLE",
+      "brandSlug": "lolelole",
+      "line": "yoga",
+      "name": "Calza corta UltraSoft A67",
+      "category": "calzas",
+      "color": "Gris",
+      "size": "L",
+      "variantLabel": "Gris, L",
+      "stock": 1,
+      "priceArs": 54002,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "lolelole-a67-gris-calza-corta-01",
+        "fileName": "lolelole-a67-gris-calza-corta-01.webp",
+        "format": "webp",
+        "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "lolelole-a67-gris-calza-corta-01",
+          "fileName": "lolelole-a67-gris-calza-corta-01.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 1)"
+        },
+        {
+          "publicId": "lolelole-a67-gris-calza-corta-02",
+          "fileName": "lolelole-a67-gris-calza-corta-02.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 2)"
+        },
+        {
+          "publicId": "lolelole-a67-gris-calza-corta-03",
+          "fileName": "lolelole-a67-gris-calza-corta-03.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 3)"
+        },
+        {
+          "publicId": "lolelole-a67-gris-calza-corta-04",
+          "fileName": "lolelole-a67-gris-calza-corta-04.webp",
+          "format": "webp",
+          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 4)"
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-k06",
+      "code": "K06",
+      "supplierCode": "K06",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Vestido K06",
+      "category": "vestidos",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 56700,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-k04",
+      "code": "K04",
+      "supplierCode": "K04",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Top Blockprint K04",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 35700,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-sk16",
+      "code": "SK16",
+      "supplierCode": "SK16",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Vestido SK16",
+      "category": "vestidos",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 48300,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-sk22",
+      "code": "SK22",
+      "supplierCode": "SK22",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Blusa SK22",
+      "category": "remeras-y-blusas",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 46200,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-sk23",
+      "code": "SK23",
+      "supplierCode": "SK23",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Pollera Corta SK23",
+      "category": "polleras",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 46200,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-sk24",
+      "code": "SK24",
+      "supplierCode": "SK24",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Top SK24",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 33600,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "taj-mahal-sk8",
+      "code": "SK8",
+      "supplierCode": "SK8",
+      "brand": "TAJ MAHAL",
+      "brandSlug": "taj-mahal",
+      "line": "boho",
+      "name": "Pollera de Seda SK8",
+      "category": "polleras",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 54600,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "k-lipso-t0257",
+      "code": "T0257",
+      "supplierCode": "T0257",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Pantalón plisado con elástico",
+      "category": "pantalones",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 74550,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-t0257-beige-pantalon-plisado-01",
+        "fileName": "k-lipso-t0257-beige-pantalon-plisado-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-t0257-beige-pantalon-plisado-01",
+          "fileName": "k-lipso-t0257-beige-pantalon-plisado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-01",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-02",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-03",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-04",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-05",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-t0257-marron-pantalon-plisado-06",
+          "fileName": "k-lipso-t0257-marron-pantalon-plisado-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-t0257-negro-pantalon-plisado-01",
+          "fileName": "k-lipso-t0257-negro-pantalon-plisado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 8)"
+        },
+        {
+          "publicId": "k-lipso-t0257-surtido-pantalon-plisado-01",
+          "fileName": "k-lipso-t0257-surtido-pantalon-plisado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón plisado con elástico - Único/Surtido (foto 9)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-z0423",
+      "code": "Z0423",
+      "supplierCode": "Z0423",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Musculosa cuello redondo",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 32550,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-z0423-blanco-musculosa-cuello-redondo-01",
+        "fileName": "k-lipso-z0423-blanco-musculosa-cuello-redondo-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-z0423-blanco-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0423-blanco-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-02",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-03",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-04",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-05",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-z0423-marron-musculosa-cuello-redondo-06",
+          "fileName": "k-lipso-z0423-marron-musculosa-cuello-redondo-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-z0423-negro-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0423-negro-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 8)"
+        },
+        {
+          "publicId": "k-lipso-z0423-surtido-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0423-surtido-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 9)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-r0805",
+      "code": "R0805",
+      "supplierCode": "R0805",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Musculosa cuello marinero",
+      "category": "remeras-y-blusas",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 52290,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-r0805-blanco-musculosa-marinera-01",
+        "fileName": "k-lipso-r0805-blanco-musculosa-marinera-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-r0805-blanco-musculosa-marinera-01",
+          "fileName": "k-lipso-r0805-blanco-musculosa-marinera-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-r0805-blanco-musculosa-marinera-02",
+          "fileName": "k-lipso-r0805-blanco-musculosa-marinera-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-r0805-blanco-musculosa-marinera-03",
+          "fileName": "k-lipso-r0805-blanco-musculosa-marinera-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-r0805-blanco-musculosa-marinera-04",
+          "fileName": "k-lipso-r0805-blanco-musculosa-marinera-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-r0805-blanco-musculosa-marinera-05",
+          "fileName": "k-lipso-r0805-blanco-musculosa-marinera-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-r0805-surtido-musculosa-marinera-01",
+          "fileName": "k-lipso-r0805-surtido-musculosa-marinera-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello marinero - Único/Surtido (foto 6)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-t0237",
+      "code": "T0237",
+      "supplierCode": "T0237",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Pantalón con volado en cintura",
+      "category": "pantalones",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 72450,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-t0237-blanco-pantalon-volado-01",
+        "fileName": "k-lipso-t0237-blanco-pantalon-volado-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-01",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-02",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-03",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-04",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-05",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-06",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-t0237-blanco-pantalon-volado-07",
+          "fileName": "k-lipso-t0237-blanco-pantalon-volado-07.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-t0237-marron-pantalon-volado-01",
+          "fileName": "k-lipso-t0237-marron-pantalon-volado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 8)"
+        },
+        {
+          "publicId": "k-lipso-t0237-negro-pantalon-volado-01",
+          "fileName": "k-lipso-t0237-negro-pantalon-volado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 9)"
+        },
+        {
+          "publicId": "k-lipso-t0237-surtido-pantalon-volado-01",
+          "fileName": "k-lipso-t0237-surtido-pantalon-volado-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón con volado en cintura - Único/Surtido (foto 10)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-j0311",
+      "code": "J0311",
+      "supplierCode": "J0311",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Vestido corto con manga",
+      "category": "vestidos",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 93450,
+      "isPromo": true,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-j0311-beige-claro-vestido-corto-01",
+        "fileName": "k-lipso-j0311-beige-claro-vestido-corto-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-j0311-beige-claro-vestido-corto-01",
+          "fileName": "k-lipso-j0311-beige-claro-vestido-corto-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-j0311-beige-claro-vestido-corto-02",
+          "fileName": "k-lipso-j0311-beige-claro-vestido-corto-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-j0311-beige-claro-vestido-corto-03",
+          "fileName": "k-lipso-j0311-beige-claro-vestido-corto-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-j0311-beige-claro-vestido-corto-04",
+          "fileName": "k-lipso-j0311-beige-claro-vestido-corto-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-j0311-beige-claro-vestido-corto-05",
+          "fileName": "k-lipso-j0311-beige-claro-vestido-corto-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-j0311-surtido-vestido-corto-01",
+          "fileName": "k-lipso-j0311-surtido-vestido-corto-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Vestido corto con manga - Único/Surtido (foto 6)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-r0903",
+      "code": "R0903",
+      "supplierCode": "R0903",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Musculosa escote V breteles",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 40950,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "k-lipso-k0989",
+      "code": "K0989",
+      "supplierCode": "K0989",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Blusa con frunces",
+      "category": "remeras-y-blusas",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 53550,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": false,
+      "primaryImage": null,
+      "images": []
+    },
+    {
+      "id": "k-lipso-z0458",
+      "code": "Z0458",
+      "supplierCode": "Z0458",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Musculosa cuello redondo",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 2,
+      "priceArs": 24990,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-z0458-blanco-musculosa-cuello-redondo-01",
+        "fileName": "k-lipso-z0458-blanco-musculosa-cuello-redondo-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-z0458-blanco-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0458-blanco-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-02",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-03",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-04",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-05",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-z0458-marron-musculosa-cuello-redondo-06",
+          "fileName": "k-lipso-z0458-marron-musculosa-cuello-redondo-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-z0458-negro-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0458-negro-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 8)"
+        },
+        {
+          "publicId": "k-lipso-z0458-surtido-musculosa-cuello-redondo-01",
+          "fileName": "k-lipso-z0458-surtido-musculosa-cuello-redondo-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa cuello redondo - Único/Surtido (foto 9)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-j0374",
+      "code": "J0374",
+      "supplierCode": "J0374",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Pantalón elástico",
+      "category": "pantalones",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 41790,
+      "isPromo": true,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-j0374-blanco-pantalon-elastico-01",
+        "fileName": "k-lipso-j0374-blanco-pantalon-elastico-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-j0374-blanco-pantalon-elastico-01",
+          "fileName": "k-lipso-j0374-blanco-pantalon-elastico-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-j0374-blanco-pantalon-elastico-02",
+          "fileName": "k-lipso-j0374-blanco-pantalon-elastico-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-j0374-blanco-pantalon-elastico-03",
+          "fileName": "k-lipso-j0374-blanco-pantalon-elastico-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-j0374-blanco-pantalon-elastico-04",
+          "fileName": "k-lipso-j0374-blanco-pantalon-elastico-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-j0374-blanco-pantalon-elastico-05",
+          "fileName": "k-lipso-j0374-blanco-pantalon-elastico-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-j0374-marron-pantalon-elastico-01",
+          "fileName": "k-lipso-j0374-marron-pantalon-elastico-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-j0374-negro-pantalon-elastico-01",
+          "fileName": "k-lipso-j0374-negro-pantalon-elastico-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-j0374-surtido-pantalon-elastico-01",
+          "fileName": "k-lipso-j0374-surtido-pantalon-elastico-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Pantalón elástico - Único/Surtido (foto 8)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-r1004",
+      "code": "R1004",
+      "supplierCode": "R1004",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Musculosa breteles finos",
+      "category": "tops",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 52290,
+      "isPromo": false,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-01",
+        "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-01",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-02",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-03",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-04",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-05",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-06",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-r1004-amarillo-claro-musculosa-breteles-07",
+          "fileName": "k-lipso-r1004-amarillo-claro-musculosa-breteles-07.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 7)"
+        },
+        {
+          "publicId": "k-lipso-r1004-marron-musculosa-breteles-01",
+          "fileName": "k-lipso-r1004-marron-musculosa-breteles-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 8)"
+        },
+        {
+          "publicId": "k-lipso-r1004-negro-musculosa-breteles-01",
+          "fileName": "k-lipso-r1004-negro-musculosa-breteles-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 9)"
+        },
+        {
+          "publicId": "k-lipso-r1004-surtido-musculosa-breteles-01",
+          "fileName": "k-lipso-r1004-surtido-musculosa-breteles-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Musculosa breteles finos - Único/Surtido (foto 10)"
+        }
+      ]
+    },
+    {
+      "id": "k-lipso-j0309",
+      "code": "J0309",
+      "supplierCode": "J0309",
+      "brand": "K-Lipso",
+      "brandSlug": "k-lipso",
+      "line": "boho",
+      "name": "Short denim con roturas",
+      "category": "shorts",
+      "color": "Surtido",
+      "size": "Único",
+      "variantLabel": "Único/Surtido",
+      "stock": 1,
+      "priceArs": 48090,
+      "isPromo": true,
+      "cloudinaryFolder": "despierta-indumentaria",
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "k-lipso-j0309-celeste-short-denim-01",
+        "fileName": "k-lipso-j0309-celeste-short-denim-01.jpg",
+        "format": "jpg",
+        "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-01",
+          "fileName": "k-lipso-j0309-celeste-short-denim-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-02",
+          "fileName": "k-lipso-j0309-celeste-short-denim-02.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 2)"
+        },
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-03",
+          "fileName": "k-lipso-j0309-celeste-short-denim-03.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 3)"
+        },
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-04",
+          "fileName": "k-lipso-j0309-celeste-short-denim-04.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 4)"
+        },
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-05",
+          "fileName": "k-lipso-j0309-celeste-short-denim-05.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 5)"
+        },
+        {
+          "publicId": "k-lipso-j0309-celeste-short-denim-06",
+          "fileName": "k-lipso-j0309-celeste-short-denim-06.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 6)"
+        },
+        {
+          "publicId": "k-lipso-j0309-surtido-short-denim-01",
+          "fileName": "k-lipso-j0309-surtido-short-denim-01.jpg",
+          "format": "jpg",
+          "alt": "K-Lipso Short denim con roturas - Único/Surtido (foto 7)"
+        }
+      ]
+    }
+  ]
+}

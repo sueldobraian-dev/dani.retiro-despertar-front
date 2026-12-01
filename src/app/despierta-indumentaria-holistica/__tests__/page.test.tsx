@@ -1,6 +1,6 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import DespiertaIndumentariaHolisticaPage from '../page';
 
 vi.mock('next/navigation', () => ({
@@ -11,7 +11,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('next/image', () => ({
-  default: ({ alt, src, fill, priority, ...props }: any) => (
+  default: ({ alt, src, fill, priority, sizes, ...props }: any) => (
     <img alt={alt} src={src} {...props} />
   ),
 }));
@@ -25,7 +25,18 @@ vi.mock('next/link', () => ({
 }));
 
 describe('DespiertaIndumentariaHolisticaPage Component', () => {
-  it('renders the brand heading and under-construction message', () => {
+  const expectShowingCount = (shown: number, total: number) => {
+    const pattern = new RegExp(`Mostrando ${shown} de ${total} prendas disponibles`, 'i');
+    expect(
+      screen.getByText((_, element) => element?.tagName === 'P' && pattern.test(element.textContent || ''))
+    ).toBeInTheDocument();
+  };
+
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('renders the brand heading, logo, non-online sale banner, and navigation links', () => {
     render(<DespiertaIndumentariaHolisticaPage />);
 
     expect(
@@ -35,37 +46,152 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
       })
     ).toBeInTheDocument();
 
-    expect(screen.getByText(/Catálogo en construcción/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/preparando nuestro catálogo de ropa holística/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/despertar tu belleza natural desde el interior/i)
-    ).toBeInTheDocument();
-  });
-
-  it('renders the Despierta clothing brand logo image', () => {
-    render(<DespiertaIndumentariaHolisticaPage />);
-
     const logoImage = screen.getByRole('img', {
       name: /Logo Despierta indumentaria holística/i,
     });
-    expect(logoImage).toBeInTheDocument();
     expect(logoImage).toHaveAttribute('src', '/images/indumentaria/logo-despierta.jpg');
-  });
 
-  it('provides navigation links back to the main site', () => {
+    expect(screen.getByText(/Sin pagos ni cobros online/i)).toBeInTheDocument();
+    expect(screen.getByText(/Punto común/i)).toBeInTheDocument();
+    expect(screen.getByText(/visita a domicilio/i)).toBeInTheDocument();
+
+    expect(screen.getByRole('button', { name: /Volver al inicio/i })).toBeInTheDocument();
+    const homeLink = screen.getByRole('link', { name: /Explorar Retiro Despertar/i });
+    expect(homeLink).toHaveAttribute('href', '/');
+  }, 15000);
+
+  it('renders catalog products with Cloudinary URLs and public ARS prices', () => {
     render(<DespiertaIndumentariaHolisticaPage />);
 
-    expect(
-      screen.getByRole('button', { name: /Volver al inicio/i })
-    ).toBeInTheDocument();
+    expectShowingCount(31, 31);
+    expect(screen.getByText('SET Top + Calza Larga 6116')).toBeInTheDocument();
 
-    const homeLink = screen.getByRole('link', {
-      name: /Explorar Retiro Despertar/i,
+    const productImg = screen.getByRole('img', {
+      name: /LOLELOLE SET Top \+ Calza Larga 6116/i,
     });
-    expect(homeLink).toBeInTheDocument();
-    expect(homeLink).toHaveAttribute('href', '/');
+    expect(productImg.getAttribute('src')).toMatch(
+      /^https:\/\/res\.cloudinary\.com\/.+\/image\/upload\/f_auto,q_auto,w_600,c_limit\/lolelole-6116-choco-set-calza-larga-01$/
+    );
+    expect(screen.getByText(/\$\s123[.,]001/)).toBeInTheDocument();
   });
-});
 
+  it('filters catalog by search, line, and category and resets empty state cleanly', () => {
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    // Search and filters are collapsed by default so products remain visible
+    expect(screen.queryByRole('searchbox', { name: /Buscar prendas/i })).not.toBeInTheDocument();
+
+    const toggleButton = screen.getByRole('button', { name: /Buscar y filtrar/i });
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggleButton);
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+
+    const searchInput = screen.getByRole('searchbox', { name: /Buscar prendas/i });
+    fireEvent.change(searchInput, { target: { value: 'T0257' } });
+
+    expectShowingCount(1, 31);
+    expect(screen.getByText('Pantalón plisado con elástico')).toBeInTheDocument();
+
+    // Combine with incompatible line -> empty state
+    fireEvent.click(screen.getByRole('button', { name: /Yoga & Movimiento/i }));
+    expect(screen.getByText(/No encontramos prendas con esos filtros/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Ver todo el catálogo/i }));
+    expectShowingCount(31, 31);
+
+    // Collapse filters panel again
+    fireEvent.click(screen.getByRole('button', { name: /Ver 31 prendas/i }));
+    expect(screen.queryByRole('searchbox', { name: /Buscar prendas/i })).not.toBeInTheDocument();
+  }, 15000);
+
+  it('opens product detail modal, adds item to bag, and builds WhatsApp dispatch URL with modality', () => {
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    // Open detail modal for SET 6116
+    fireEvent.click(
+      screen.getByRole('button', { name: /Ver fotos de SET Top \+ Calza Larga 6116/i })
+    );
+    const modal = screen.getByRole('dialog');
+    expect(within(modal).getByText(/Sin compra ni cobro online/i)).toBeInTheDocument();
+
+    // Add to bag from modal
+    fireEvent.click(within(modal).getByRole('button', { name: /Agregar a mi lista/i }));
+
+    // Open Cart drawer
+    fireEvent.click(screen.getByRole('button', { name: /Mi lista \(1\)/i }));
+    const drawer = screen.getByRole('dialog', { name: /Tu lista de consulta/i });
+    expect(within(drawer).getByText('SET Top + Calza Larga 6116')).toBeInTheDocument();
+
+    // Select "Visita a domicilio" and fill optional fields
+    fireEvent.click(within(drawer).getByRole('button', { name: /Visita a domicilio/i }));
+    fireEvent.change(within(drawer).getByLabelText(/Tu nombre/i), {
+      target: { value: 'Camila' },
+    });
+    fireEvent.change(within(drawer).getByLabelText(/Zona \/ barrio/i), {
+      target: { value: 'City Bell' },
+    });
+
+    const whatsappLink = within(drawer).getByRole('link', {
+      name: /Enviar lista por WhatsApp/i,
+    });
+    const href = whatsappLink.getAttribute('href') || '';
+    expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+
+    const decoded = decodeURIComponent(href.split('?text=')[1]);
+    expect(decoded).toContain('Cód. 6116');
+    expect(decoded).toContain('Visita a domicilio');
+    expect(decoded).toContain('Nombre: Camila');
+    expect(decoded).toContain('Zona / Comentarios: City Bell');
+  }, 15000);
+
+  it('cycles photos inline on the card carousel, opens modal on that exact photo, and toggles fullscreen zoom', () => {
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    const card = screen
+      .getByRole('heading', { level: 2, name: 'SET Top + Calza Larga 6116' })
+      .closest('article')!;
+
+    expect(within(card).getByText('1 / 3')).toBeInTheDocument();
+
+    // Advance inline carousel without opening modal
+    fireEvent.click(
+      within(card).getByRole('button', { name: /Foto siguiente de SET Top \+ Calza Larga 6116/i })
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(within(card).getByText('2 / 3')).toBeInTheDocument();
+
+    const updatedCardImg = within(card).getByRole('img', {
+      name: /LOLELOLE SET Top \+ Calza Larga 6116/i,
+    });
+    expect(updatedCardImg.getAttribute('src')).toContain(
+      'lolelole-6116-choco-set-calza-larga-02'
+    );
+
+    // Clicking the card image opens the detail modal on photo #2
+    fireEvent.click(
+      within(card).getByRole('button', { name: /Ver fotos de SET Top \+ Calza Larga 6116/i })
+    );
+    const modal = screen.getByRole('dialog');
+    const zoomTrigger = within(modal).getByRole('button', {
+      name: /Ampliar foto de SET Top \+ Calza Larga 6116/i,
+    });
+    const modalImg = within(zoomTrigger).getByRole('img', {
+      name: /LOLELOLE SET Top \+ Calza Larga 6116.*foto 2/i,
+    });
+    expect(modalImg.getAttribute('src')).toMatch(
+      /w_1600,c_limit\/lolelole-6116-choco-set-calza-larga-02$/
+    );
+
+    // Open fullscreen zoom and close it
+    fireEvent.click(within(modal).getByRole('button', { name: /Ampliar imagen/i }));
+    const fullscreenDialog = screen.getByRole('dialog', {
+      name: /Vista ampliada de SET Top \+ Calza Larga 6116/i,
+    });
+    expect(fullscreenDialog).toBeInTheDocument();
+
+    fireEvent.click(within(fullscreenDialog).getByRole('button', { name: /Cerrar vista ampliada/i }));
+    expect(
+      screen.queryByRole('dialog', { name: /Vista ampliada de SET Top \+ Calza Larga 6116/i })
+    ).not.toBeInTheDocument();
+  }, 15000);
+});
