@@ -14,6 +14,10 @@ const ENV_LOCAL_PATH = path.join(ROOT_DIR, '.env.local');
 const CLOUDINARY_ASSET_FOLDER = 'despierta-indumentaria';
 const IMAGE_EXTENSIONS = new Set(['.webp', '.jpg', '.jpeg', '.png']);
 
+const WHITE_LABEL_BRAND_OVERRIDES = {
+  lolelole: { brand: 'Despierta', brandSlug: 'despierta' },
+};
+
 const CATEGORY_LABELS = {
   sets: 'Sets',
   tops: 'Tops y Musculosas',
@@ -141,7 +145,9 @@ async function main() {
   const masterItems = JSON.parse(rawMaster);
 
   const items = [];
-  for (const item of masterItems) {
+  for (const rawItem of masterItems) {
+    const brandOverride = WHITE_LABEL_BRAND_OVERRIDES[rawItem.brandSlug];
+    const item = brandOverride ? { ...rawItem, ...brandOverride } : rawItem;
     const images = matchItemImages(assets, item);
     items.push({
       id: item.id,

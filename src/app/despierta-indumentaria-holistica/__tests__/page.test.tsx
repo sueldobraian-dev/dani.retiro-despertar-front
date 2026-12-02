@@ -51,6 +51,7 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     });
     expect(logoImage).toHaveAttribute('src', '/images/indumentaria/logo-despierta.jpg');
 
+    expect(screen.getByText(/Indumentaria Activewear & Boho/i)).toBeInTheDocument();
     expect(screen.getByText(/Sin pagos ni cobros online/i)).toBeInTheDocument();
     expect(screen.getByText(/Punto común/i)).toBeInTheDocument();
     expect(screen.getByText(/visita a domicilio/i)).toBeInTheDocument();
@@ -60,19 +61,34 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     expect(homeLink).toHaveAttribute('href', '/');
   }, 15000);
 
-  it('renders catalog products with Cloudinary URLs and public ARS prices', () => {
+  it('renders catalog products with Cloudinary URLs, Activewear line label, and visible brand badges', () => {
     render(<DespiertaIndumentariaHolisticaPage />);
 
     expectShowingCount(31, 31);
-    expect(screen.getByText('SET Top + Calza Larga 6116')).toBeInTheDocument();
+    const setHeading = screen.getByRole('heading', {
+      level: 2,
+      name: 'SET Top + Calza Larga 6116',
+    });
+    expect(setHeading).toBeInTheDocument();
+
+    const setCard = setHeading.closest('article')!;
+    expect(within(setCard).getByText('Activewear')).toBeInTheDocument();
+    expect(within(setCard).queryByText(/^Yoga$/i)).not.toBeInTheDocument();
+    expect(within(setCard).getByText(/^Despierta$/)).toBeInTheDocument();
+    expect(within(setCard).queryByText(/LOLELOLE/i)).not.toBeInTheDocument();
+
+    const klipsoCard = screen
+      .getByRole('heading', { level: 2, name: 'Pantalón plisado con elástico' })
+      .closest('article')!;
+    expect(within(klipsoCard).getByText(/^K-Lipso$/)).toBeInTheDocument();
 
     const productImg = screen.getByRole('img', {
-      name: /LOLELOLE SET Top \+ Calza Larga 6116/i,
+      name: /Despierta SET Top \+ Calza Larga 6116/i,
     });
     expect(productImg.getAttribute('src')).toMatch(
       /^https:\/\/res\.cloudinary\.com\/.+\/image\/upload\/f_auto,q_auto,w_600,c_limit\/lolelole-6116-choco-set-calza-larga-01$/
     );
-    expect(screen.getByText(/\$\s123[.,]001/)).toBeInTheDocument();
+    expect(screen.getByText(/\$\s86[.,]101/)).toBeInTheDocument();
   });
 
   it('filters catalog by search, line, and category and resets empty state cleanly', () => {
@@ -86,6 +102,11 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     fireEvent.click(toggleButton);
     expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
 
+    // Brand filter shows white-label Despierta (13) and never LOLELOLE
+    const brandSelect = screen.getByLabelText(/Marca/i);
+    expect(within(brandSelect).getByRole('option', { name: 'Despierta (13)' })).toBeInTheDocument();
+    expect(within(brandSelect).queryByRole('option', { name: /LOLELOLE/i })).not.toBeInTheDocument();
+
     const searchInput = screen.getByRole('searchbox', { name: /Buscar prendas/i });
     fireEvent.change(searchInput, { target: { value: 'T0257' } });
 
@@ -93,7 +114,7 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     expect(screen.getByText('Pantalón plisado con elástico')).toBeInTheDocument();
 
     // Combine with incompatible line -> empty state
-    fireEvent.click(screen.getByRole('button', { name: /Yoga & Movimiento/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Activewear$/i }));
     expect(screen.getByText(/No encontramos prendas con esos filtros/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Ver todo el catálogo/i }));
@@ -138,10 +159,51 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
 
     const decoded = decodeURIComponent(href.split('?text=')[1]);
+    expect(decoded).toContain('Despierta');
+    expect(decoded).not.toMatch(/lolelole/i);
     expect(decoded).toContain('Cód. 6116');
     expect(decoded).toContain('Visita a domicilio');
     expect(decoded).toContain('Nombre: Camila');
     expect(decoded).toContain('Zona / Comentarios: City Bell');
+  }, 15000);
+
+  it('opens product detail modal when clicking an added item in Prendas elegidas and keeps cart open on close', () => {
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    // Add item from card
+    fireEvent.click(
+      screen.getByRole('button', { name: /Agregar SET Top \+ Calza Larga 6116 a mi lista/i })
+    );
+
+    // Open cart drawer
+    fireEvent.click(screen.getByRole('button', { name: /Mi lista \(1\)/i }));
+    const drawer = screen.getByRole('dialog', { name: /Tu lista de consulta/i });
+    expect(within(drawer).getByText('Prendas elegidas')).toBeInTheDocument();
+
+    // Quantity/delete controls should not open the detail modal
+    fireEvent.click(
+      within(drawer).getByRole('button', { name: /Aumentar cantidad de SET Top \+ Calza Larga 6116/i })
+    );
+    expect(
+      screen.queryByRole('dialog', { name: /SET Top \+ Calza Larga 6116/i })
+    ).not.toBeInTheDocument();
+
+    // Clicking the garment in "Prendas elegidas" opens ProductDetailModal
+    fireEvent.click(
+      within(drawer).getByRole('button', { name: /Despierta · Cód\. 6116/i })
+    );
+
+    const detailModal = screen.getByRole('dialog', { name: 'SET Top + Calza Larga 6116' });
+    expect(within(detailModal).getByText('Despierta')).toBeInTheDocument();
+    expect(within(detailModal).getByText('Activewear')).toBeInTheDocument();
+    expect(within(detailModal).getByText(/Choco, L/i)).toBeInTheDocument();
+
+    // Pressing Escape closes only the detail modal and leaves the cart drawer open
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(
+      screen.queryByRole('dialog', { name: 'SET Top + Calza Larga 6116' })
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /Tu lista de consulta/i })).toBeInTheDocument();
   }, 15000);
 
   it('cycles photos inline on the card carousel, opens modal on that exact photo, and toggles fullscreen zoom', () => {
@@ -161,7 +223,7 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     expect(within(card).getByText('2 / 3')).toBeInTheDocument();
 
     const updatedCardImg = within(card).getByRole('img', {
-      name: /LOLELOLE SET Top \+ Calza Larga 6116/i,
+      name: /Despierta SET Top \+ Calza Larga 6116/i,
     });
     expect(updatedCardImg.getAttribute('src')).toContain(
       'lolelole-6116-choco-set-calza-larga-02'
@@ -176,7 +238,7 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
       name: /Ampliar foto de SET Top \+ Calza Larga 6116/i,
     });
     const modalImg = within(zoomTrigger).getByRole('img', {
-      name: /LOLELOLE SET Top \+ Calza Larga 6116.*foto 2/i,
+      name: /Despierta SET Top \+ Calza Larga 6116.*foto 2/i,
     });
     expect(modalImg.getAttribute('src')).toMatch(
       /w_1600,c_limit\/lolelole-6116-choco-set-calza-larga-02$/

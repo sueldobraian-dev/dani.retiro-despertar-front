@@ -76,7 +76,7 @@ export default function ProductDetailModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-sm p-3 sm:p-4"
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-stone-950/60 backdrop-blur-sm p-3 sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-modal-title"
@@ -251,7 +251,7 @@ export default function ProductDetailModal({
       {/* Lightbox fullscreen */}
       {isFullscreen && detailUrl && (
         <div
-          className="fixed inset-0 z-[60] bg-stone-950/95 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] bg-stone-950/95 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Vista ampliada de ${item.name}`}

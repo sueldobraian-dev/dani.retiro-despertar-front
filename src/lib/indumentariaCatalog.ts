@@ -49,7 +49,7 @@ export const DELIVERY_PREFERENCE_LABELS: Record<DeliveryPreference, string> = {
 };
 
 export const LINE_LABELS: Record<IndumentariaLine, string> = {
-  yoga: 'Yoga & Movimiento',
+  activewear: 'Activewear',
   boho: 'Boho & Suelto',
 };
 

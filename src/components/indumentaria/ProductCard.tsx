@@ -25,7 +25,7 @@ interface ProductCardProps {
 }
 
 const SHORT_LINE_LABELS: Record<IndumentariaLine, string> = {
-  yoga: 'Yoga',
+  activewear: 'Activewear',
   boho: 'Boho',
 };
 

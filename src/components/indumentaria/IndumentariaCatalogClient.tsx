@@ -49,7 +49,7 @@ interface IndumentariaCatalogClientProps {
 
 const LINE_FILTER_OPTIONS: { value: 'all' | IndumentariaLine; label: string }[] = [
   { value: 'all', label: 'Todas las líneas' },
-  { value: 'yoga', label: LINE_LABELS.yoga },
+  { value: 'activewear', label: LINE_LABELS.activewear },
   { value: 'boho', label: LINE_LABELS.boho },
 ];
 
@@ -148,7 +148,7 @@ export default function IndumentariaCatalogClient({
             <div className="flex-1 text-center md:text-left space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50/80 border border-amber-200/70 text-amber-800 text-xs font-medium">
                 <Sparkles className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
-                <span>Indumentaria Yoga &amp; Boho</span>
+                <span>Indumentaria Activewear &amp; Boho</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-stone-800 tracking-tight">
@@ -510,6 +510,19 @@ export default function IndumentariaCatalogClient({
         </button>
       )}
 
+      {/* Drawer de lista de consulta / WhatsApp */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        cart={cart}
+        cloudName={cloudName}
+        disableEscapeClose={selectedDetail !== null}
+        onClose={() => setIsCartOpen(false)}
+        onOpenDetail={(item) => setSelectedDetail({ item, initialIndex: 0 })}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onClearCart={handleClearCart}
+      />
+
       {/* Modal de galería / detalle */}
       <ProductDetailModal
         item={selectedDetail?.item ?? null}
@@ -518,17 +531,6 @@ export default function IndumentariaCatalogClient({
         cartQuantity={selectedDetail ? (cartQuantityById.get(selectedDetail.item.id) ?? 0) : 0}
         onClose={() => setSelectedDetail(null)}
         onAddToCart={handleAddToCart}
-      />
-
-      {/* Drawer de lista de consulta / WhatsApp */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        cart={cart}
-        cloudName={cloudName}
-        onClose={() => setIsCartOpen(false)}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
       />
     </main>
   );

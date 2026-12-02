@@ -37,8 +37,8 @@ describe('indumentariaCatalog filters and sorting', () => {
   });
 
   it('filters by line, category, brand, size, and onlyWithPhotos', () => {
-    const yogaOnly = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, line: 'yoga' });
-    expect(yogaOnly).toHaveLength(13);
+    const activewearOnly = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, line: 'activewear' });
+    expect(activewearOnly).toHaveLength(13);
 
     const bohoTops = filterAndSortCatalog(items, {
       ...DEFAULT_FILTERS,
@@ -48,13 +48,28 @@ describe('indumentariaCatalog filters and sorting', () => {
     expect(bohoTops.every((i) => i.line === 'boho' && i.category === 'tops')).toBe(true);
     expect(bohoTops.length).toBeGreaterThan(0);
 
-    const loleSizeM = filterAndSortCatalog(items, {
+    const despiertaSizeM = filterAndSortCatalog(items, {
       ...DEFAULT_FILTERS,
-      brand: 'lolelole',
+      brand: 'despierta',
       size: 'M',
     });
-    expect(loleSizeM.every((i) => i.brandSlug === 'lolelole' && i.size === 'M')).toBe(true);
-    expect(loleSizeM.length).toBe(3);
+    expect(
+      despiertaSizeM.every((i) => i.brandSlug === 'despierta' && i.brand === 'Despierta' && i.size === 'M')
+    ).toBe(true);
+    expect(despiertaSizeM.length).toBe(3);
+
+    const byDespiertaSearch = filterAndSortCatalog(items, {
+      ...DEFAULT_FILTERS,
+      search: 'despierta',
+    });
+    expect(byDespiertaSearch).toHaveLength(13);
+    expect(byDespiertaSearch.every((i) => i.brandSlug === 'despierta')).toBe(true);
+
+    const byLoleSearch = filterAndSortCatalog(items, {
+      ...DEFAULT_FILTERS,
+      search: 'lolelole',
+    });
+    expect(byLoleSearch).toHaveLength(0);
 
     const withPhotos = filterAndSortCatalog(items, {
       ...DEFAULT_FILTERS,
@@ -76,7 +91,7 @@ describe('indumentariaCatalog filters and sorting', () => {
 
     const priceDesc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'price-desc' });
     expect(priceDesc[0].priceArs).toBeGreaterThanOrEqual(priceDesc[1].priceArs);
-    expect(priceDesc[0].priceArs).toBe(138302);
+    expect(priceDesc[0].priceArs).toBe(96811);
 
     const nameAsc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'name-asc' });
     expect(nameAsc[0].name.localeCompare(nameAsc[1].name, 'es')).toBeLessThanOrEqual(0);
@@ -161,6 +176,8 @@ describe('indumentariaCatalog WhatsApp dispatch formatting', () => {
       deliveryPreference: 'punto-comun',
     });
     expect(messagePuntoComun).toContain('SET Top + Calza Larga 6116');
+    expect(messagePuntoComun).toContain('(Despierta | Cód. 6116');
+    expect(messagePuntoComun).not.toMatch(/lolelole/i);
     expect(messagePuntoComun).toContain('Cód. 6116');
     expect(messagePuntoComun).toContain('Cód. R0805');
     expect(messagePuntoComun).toContain('x2');

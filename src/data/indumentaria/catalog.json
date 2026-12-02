@@ -13,8 +13,8 @@
   },
   "brands": [
     {
-      "slug": "lolelole",
-      "name": "LOLELOLE",
+      "slug": "despierta",
+      "name": "Despierta",
       "itemCount": 13,
       "unitCount": 13,
       "photoCount": 41
@@ -93,16 +93,16 @@
       "id": "lolelole-6116-choco-l",
       "code": "6116",
       "supplierCode": "6116",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "SET Top + Calza Larga 6116",
       "category": "sets",
       "color": "Choco",
       "size": "L",
       "variantLabel": "Choco, L",
       "stock": 1,
-      "priceArs": 123001,
+      "priceArs": 86101,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -110,26 +110,26 @@
         "publicId": "lolelole-6116-choco-set-calza-larga-01",
         "fileName": "lolelole-6116-choco-set-calza-larga-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 1)"
+        "alt": "Despierta SET Top + Calza Larga 6116 - Choco, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-6116-choco-set-calza-larga-01",
           "fileName": "lolelole-6116-choco-set-calza-larga-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 1)"
+          "alt": "Despierta SET Top + Calza Larga 6116 - Choco, L (foto 1)"
         },
         {
           "publicId": "lolelole-6116-choco-set-calza-larga-02",
           "fileName": "lolelole-6116-choco-set-calza-larga-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 2)"
+          "alt": "Despierta SET Top + Calza Larga 6116 - Choco, L (foto 2)"
         },
         {
           "publicId": "lolelole-6116-choco-set-calza-larga-03",
           "fileName": "lolelole-6116-choco-set-calza-larga-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Top + Calza Larga 6116 - Choco, L (foto 3)"
+          "alt": "Despierta SET Top + Calza Larga 6116 - Choco, L (foto 3)"
         }
       ]
     },
@@ -137,16 +137,16 @@
       "id": "lolelole-a67-lunar-l",
       "code": "A67",
       "supplierCode": "A67",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Calza corta DOT UltraSoft A67",
       "category": "calzas",
       "color": "Lunar",
       "size": "L",
       "variantLabel": "Lunar, L",
       "stock": 1,
-      "priceArs": 71400,
+      "priceArs": 49980,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -154,62 +154,62 @@
         "publicId": "lolelole-a67-lunar-calza-corta-dot-01",
         "fileName": "lolelole-a67-lunar-calza-corta-dot-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
+        "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-01",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 1)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-02",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 2)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 2)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-03",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 3)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 3)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-04",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-04.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 4)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 4)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-05",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-05.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 5)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 5)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-06",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-06.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 6)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 6)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-07",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-07.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 7)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 7)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-08",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-08.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 8)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 8)"
         },
         {
           "publicId": "lolelole-a67-lunar-calza-corta-dot-09",
           "fileName": "lolelole-a67-lunar-calza-corta-dot-09.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta DOT UltraSoft A67 - Lunar, L (foto 9)"
+          "alt": "Despierta Calza corta DOT UltraSoft A67 - Lunar, L (foto 9)"
         }
       ]
     },
@@ -217,16 +217,16 @@
       "id": "lolelole-2054-lunar-l",
       "code": "2054",
       "supplierCode": "2054",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Top DOT UltraSoft 2054",
       "category": "tops",
       "color": "Lunar",
       "size": "L",
       "variantLabel": "Lunar, L",
       "stock": 1,
-      "priceArs": 63601,
+      "priceArs": 44520,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -234,38 +234,38 @@
         "publicId": "lolelole-2054-lunar-top-dot-01",
         "fileName": "lolelole-2054-lunar-top-dot-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
+        "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-2054-lunar-top-dot-01",
           "fileName": "lolelole-2054-lunar-top-dot-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
+          "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 1)"
         },
         {
           "publicId": "lolelole-2054-lunar-top-dot-02",
           "fileName": "lolelole-2054-lunar-top-dot-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 2)"
+          "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 2)"
         },
         {
           "publicId": "lolelole-2054-lunar-top-dot-03",
           "fileName": "lolelole-2054-lunar-top-dot-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 3)"
+          "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 3)"
         },
         {
           "publicId": "lolelole-2054-lunar-top-dot-04",
           "fileName": "lolelole-2054-lunar-top-dot-04.webp",
           "format": "webp",
-          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 4)"
+          "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 4)"
         },
         {
           "publicId": "lolelole-2054-lunar-top-dot-05",
           "fileName": "lolelole-2054-lunar-top-dot-05.webp",
           "format": "webp",
-          "alt": "LOLELOLE Top DOT UltraSoft 2054 - Lunar, L (foto 5)"
+          "alt": "Despierta Top DOT UltraSoft 2054 - Lunar, L (foto 5)"
         }
       ]
     },
@@ -273,16 +273,16 @@
       "id": "lolelole-62018-blue-m",
       "code": "62018",
       "supplierCode": "62018",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "TOP UltraSoft 62018",
       "category": "tops",
       "color": "Blue",
       "size": "M",
       "variantLabel": "Blue, M",
       "stock": 1,
-      "priceArs": 60001,
+      "priceArs": 42001,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -290,26 +290,26 @@
         "publicId": "lolelole-62018-blue-top-01",
         "fileName": "lolelole-62018-blue-top-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 1)"
+        "alt": "Despierta TOP UltraSoft 62018 - Blue, M (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-62018-blue-top-01",
           "fileName": "lolelole-62018-blue-top-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 1)"
+          "alt": "Despierta TOP UltraSoft 62018 - Blue, M (foto 1)"
         },
         {
           "publicId": "lolelole-62018-blue-top-02",
           "fileName": "lolelole-62018-blue-top-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 2)"
+          "alt": "Despierta TOP UltraSoft 62018 - Blue, M (foto 2)"
         },
         {
           "publicId": "lolelole-62018-blue-top-03",
           "fileName": "lolelole-62018-blue-top-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 62018 - Blue, M (foto 3)"
+          "alt": "Despierta TOP UltraSoft 62018 - Blue, M (foto 3)"
         }
       ]
     },
@@ -317,16 +317,16 @@
       "id": "lolelole-62018-ivory-l",
       "code": "62018",
       "supplierCode": "62018",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "TOP UltraSoft 62018",
       "category": "tops",
       "color": "Ivory",
       "size": "L",
       "variantLabel": "Ivory, L",
       "stock": 1,
-      "priceArs": 60001,
+      "priceArs": 42001,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -334,20 +334,20 @@
         "publicId": "lolelole-62018-ivory-top-01",
         "fileName": "lolelole-62018-ivory-top-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 1)"
+        "alt": "Despierta TOP UltraSoft 62018 - Ivory, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-62018-ivory-top-01",
           "fileName": "lolelole-62018-ivory-top-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 1)"
+          "alt": "Despierta TOP UltraSoft 62018 - Ivory, L (foto 1)"
         },
         {
           "publicId": "lolelole-62018-ivory-top-02",
           "fileName": "lolelole-62018-ivory-top-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 62018 - Ivory, L (foto 2)"
+          "alt": "Despierta TOP UltraSoft 62018 - Ivory, L (foto 2)"
         }
       ]
     },
@@ -355,16 +355,16 @@
       "id": "lolelole-7080-ivory-l",
       "code": "7080",
       "supplierCode": "7080",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Vestido UltraSoft 7080",
       "category": "vestidos",
       "color": "Ivory",
       "size": "L",
       "variantLabel": "Ivory, L",
       "stock": 1,
-      "priceArs": 98102,
+      "priceArs": 68671,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -372,14 +372,14 @@
         "publicId": "lolelole-7080-ivory-vestido-01",
         "fileName": "lolelole-7080-ivory-vestido-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Vestido UltraSoft 7080 - Ivory, L (foto 1)"
+        "alt": "Despierta Vestido UltraSoft 7080 - Ivory, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-7080-ivory-vestido-01",
           "fileName": "lolelole-7080-ivory-vestido-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Vestido UltraSoft 7080 - Ivory, L (foto 1)"
+          "alt": "Despierta Vestido UltraSoft 7080 - Ivory, L (foto 1)"
         }
       ]
     },
@@ -387,16 +387,16 @@
       "id": "lolelole-42006-blanco-l",
       "code": "42006",
       "supplierCode": "42006",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Remera Soft Confortline 42006",
       "category": "remeras-y-blusas",
       "color": "Blanco",
       "size": "L",
       "variantLabel": "Blanco, L",
       "stock": 1,
-      "priceArs": 48600,
+      "priceArs": 34020,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": false,
@@ -407,16 +407,16 @@
       "id": "lolelole-7135-beige-l",
       "code": "7135",
       "supplierCode": "7135",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Saco Jacket Ultrasoft 7135",
       "category": "abrigos",
       "color": "Beige",
       "size": "L",
       "variantLabel": "Beige, L",
       "stock": 1,
-      "priceArs": 60900,
+      "priceArs": 42630,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -424,26 +424,26 @@
         "publicId": "lolelole-7135-beige-saco-jacket-01",
         "fileName": "lolelole-7135-beige-saco-jacket-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
+        "alt": "Despierta Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-7135-beige-saco-jacket-01",
           "fileName": "lolelole-7135-beige-saco-jacket-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
+          "alt": "Despierta Saco Jacket Ultrasoft 7135 - Beige, L (foto 1)"
         },
         {
           "publicId": "lolelole-7135-beige-saco-jacket-02",
           "fileName": "lolelole-7135-beige-saco-jacket-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 2)"
+          "alt": "Despierta Saco Jacket Ultrasoft 7135 - Beige, L (foto 2)"
         },
         {
           "publicId": "lolelole-7135-beige-saco-jacket-03",
           "fileName": "lolelole-7135-beige-saco-jacket-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE Saco Jacket Ultrasoft 7135 - Beige, L (foto 3)"
+          "alt": "Despierta Saco Jacket Ultrasoft 7135 - Beige, L (foto 3)"
         }
       ]
     },
@@ -451,16 +451,16 @@
       "id": "lolelole-4549-choco-m",
       "code": "S/C-L1",
       "supplierCode": "4549",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "SET Lunar Top + Calza corta 4549",
       "category": "sets",
       "color": "Choco",
       "size": "M",
       "variantLabel": "Choco, M",
       "stock": 1,
-      "priceArs": 138302,
+      "priceArs": 96811,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -468,26 +468,26 @@
         "publicId": "lolelole-4549-choco-set-lunar-01",
         "fileName": "lolelole-4549-choco-set-lunar-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
+        "alt": "Despierta SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-4549-choco-set-lunar-01",
           "fileName": "lolelole-4549-choco-set-lunar-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
+          "alt": "Despierta SET Lunar Top + Calza corta 4549 - Choco, M (foto 1)"
         },
         {
           "publicId": "lolelole-4549-choco-set-lunar-02",
           "fileName": "lolelole-4549-choco-set-lunar-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 2)"
+          "alt": "Despierta SET Lunar Top + Calza corta 4549 - Choco, M (foto 2)"
         },
         {
           "publicId": "lolelole-4549-choco-set-lunar-03",
           "fileName": "lolelole-4549-choco-set-lunar-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE SET Lunar Top + Calza corta 4549 - Choco, M (foto 3)"
+          "alt": "Despierta SET Lunar Top + Calza corta 4549 - Choco, M (foto 3)"
         }
       ]
     },
@@ -495,16 +495,16 @@
       "id": "lolelole-9313-coffee-l",
       "code": "9313",
       "supplierCode": "9313",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Leggins UltraSoft 9313 (con frunce invisible)",
       "category": "calzas",
       "color": "Coffee",
       "size": "L",
       "variantLabel": "Coffee, L",
       "stock": 1,
-      "priceArs": 84000,
+      "priceArs": 58800,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -512,20 +512,20 @@
         "publicId": "lolelole-9313-coffee-leggins-01",
         "fileName": "lolelole-9313-coffee-leggins-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
+        "alt": "Despierta Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-9313-coffee-leggins-01",
           "fileName": "lolelole-9313-coffee-leggins-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
+          "alt": "Despierta Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 1)"
         },
         {
           "publicId": "lolelole-9313-coffee-leggins-02",
           "fileName": "lolelole-9313-coffee-leggins-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 2)"
+          "alt": "Despierta Leggins UltraSoft 9313 (con frunce invisible) - Coffee, L (foto 2)"
         }
       ]
     },
@@ -533,16 +533,16 @@
       "id": "lolelole-2054-verde-sage-m",
       "code": "2054",
       "supplierCode": "2054",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "TOP UltraSoft 2054",
       "category": "tops",
       "color": "Verde Sage",
       "size": "M",
       "variantLabel": "Verde Sage, M",
       "stock": 1,
-      "priceArs": 60001,
+      "priceArs": 42001,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -550,20 +550,20 @@
         "publicId": "lolelole-2054-verde-sage-top-01",
         "fileName": "lolelole-2054-verde-sage-top-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
+        "alt": "Despierta TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-2054-verde-sage-top-01",
           "fileName": "lolelole-2054-verde-sage-top-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
+          "alt": "Despierta TOP UltraSoft 2054 - Verde Sage, M (foto 1)"
         },
         {
           "publicId": "lolelole-2054-verde-sage-top-02",
           "fileName": "lolelole-2054-verde-sage-top-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Verde Sage, M (foto 2)"
+          "alt": "Despierta TOP UltraSoft 2054 - Verde Sage, M (foto 2)"
         }
       ]
     },
@@ -571,16 +571,16 @@
       "id": "lolelole-2054-blanco-l",
       "code": "2054",
       "supplierCode": "2054",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "TOP UltraSoft 2054",
       "category": "tops",
       "color": "Blanco",
       "size": "L",
       "variantLabel": "Blanco, L",
       "stock": 1,
-      "priceArs": 60001,
+      "priceArs": 42001,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -588,32 +588,32 @@
         "publicId": "lolelole-2054-blanco-top-01",
         "fileName": "lolelole-2054-blanco-top-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 1)"
+        "alt": "Despierta TOP UltraSoft 2054 - Blanco, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-2054-blanco-top-01",
           "fileName": "lolelole-2054-blanco-top-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 1)"
+          "alt": "Despierta TOP UltraSoft 2054 - Blanco, L (foto 1)"
         },
         {
           "publicId": "lolelole-2054-blanco-top-02",
           "fileName": "lolelole-2054-blanco-top-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 2)"
+          "alt": "Despierta TOP UltraSoft 2054 - Blanco, L (foto 2)"
         },
         {
           "publicId": "lolelole-2054-blanco-top-03",
           "fileName": "lolelole-2054-blanco-top-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 3)"
+          "alt": "Despierta TOP UltraSoft 2054 - Blanco, L (foto 3)"
         },
         {
           "publicId": "lolelole-2054-blanco-top-04",
           "fileName": "lolelole-2054-blanco-top-04.webp",
           "format": "webp",
-          "alt": "LOLELOLE TOP UltraSoft 2054 - Blanco, L (foto 4)"
+          "alt": "Despierta TOP UltraSoft 2054 - Blanco, L (foto 4)"
         }
       ]
     },
@@ -621,16 +621,16 @@
       "id": "lolelole-a67-gris-l",
       "code": "A67",
       "supplierCode": "A67",
-      "brand": "LOLELOLE",
-      "brandSlug": "lolelole",
-      "line": "yoga",
+      "brand": "Despierta",
+      "brandSlug": "despierta",
+      "line": "activewear",
       "name": "Calza corta UltraSoft A67",
       "category": "calzas",
       "color": "Gris",
       "size": "L",
       "variantLabel": "Gris, L",
       "stock": 1,
-      "priceArs": 54002,
+      "priceArs": 37801,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
       "hasPhotos": true,
@@ -638,32 +638,32 @@
         "publicId": "lolelole-a67-gris-calza-corta-01",
         "fileName": "lolelole-a67-gris-calza-corta-01.webp",
         "format": "webp",
-        "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 1)"
+        "alt": "Despierta Calza corta UltraSoft A67 - Gris, L (foto 1)"
       },
       "images": [
         {
           "publicId": "lolelole-a67-gris-calza-corta-01",
           "fileName": "lolelole-a67-gris-calza-corta-01.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 1)"
+          "alt": "Despierta Calza corta UltraSoft A67 - Gris, L (foto 1)"
         },
         {
           "publicId": "lolelole-a67-gris-calza-corta-02",
           "fileName": "lolelole-a67-gris-calza-corta-02.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 2)"
+          "alt": "Despierta Calza corta UltraSoft A67 - Gris, L (foto 2)"
         },
         {
           "publicId": "lolelole-a67-gris-calza-corta-03",
           "fileName": "lolelole-a67-gris-calza-corta-03.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 3)"
+          "alt": "Despierta Calza corta UltraSoft A67 - Gris, L (foto 3)"
         },
         {
           "publicId": "lolelole-a67-gris-calza-corta-04",
           "fileName": "lolelole-a67-gris-calza-corta-04.webp",
           "format": "webp",
-          "alt": "LOLELOLE Calza corta UltraSoft A67 - Gris, L (foto 4)"
+          "alt": "Despierta Calza corta UltraSoft A67 - Gris, L (foto 4)"
         }
       ]
     },

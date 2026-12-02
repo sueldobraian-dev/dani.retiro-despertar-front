@@ -21,12 +21,15 @@ import {
   type CartItem,
   type DeliveryPreference,
 } from '@/lib/indumentariaCatalog';
+import type { IndumentariaItem } from '@/types/indumentaria';
 
 interface CartDrawerProps {
   isOpen: boolean;
   cart: CartItem[];
   cloudName: string;
+  disableEscapeClose?: boolean;
   onClose: () => void;
+  onOpenDetail: (item: IndumentariaItem) => void;
   onUpdateQuantity: (itemId: string, nextQuantity: number) => void;
   onRemoveItem: (itemId: string) => void;
   onClearCart: () => void;
@@ -56,7 +59,9 @@ export default function CartDrawer({
   isOpen,
   cart,
   cloudName,
+  disableEscapeClose = false,
   onClose,
+  onOpenDetail,
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
@@ -66,7 +71,7 @@ export default function CartDrawer({
   const [notes, setNotes] = useState('');
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || disableEscapeClose) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
@@ -74,7 +79,7 @@ export default function CartDrawer({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, disableEscapeClose, onClose]);
 
   if (!isOpen) return null;
 
@@ -165,7 +170,12 @@ export default function CartDrawer({
                       key={item.id}
                       className="flex gap-3 p-3 rounded-2xl bg-stone-50 border border-stone-100"
                     >
-                      <div className="relative w-16 h-20 shrink-0 rounded-xl overflow-hidden bg-stone-200/70">
+                      <button
+                        type="button"
+                        onClick={() => onOpenDetail(item)}
+                        aria-label={`Ver detalle de ${item.name} (${item.variantLabel})`}
+                        className="relative w-16 h-20 shrink-0 rounded-xl overflow-hidden bg-stone-200/70 hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      >
                         {thumbUrl ? (
                           <Image
                             src={thumbUrl}
@@ -179,19 +189,25 @@ export default function CartDrawer({
                             <Sparkles className="w-4 h-4 text-amber-700" aria-hidden="true" />
                           </div>
                         )}
-                      </div>
+                      </button>
 
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => onOpenDetail(item)}
+                            className="min-w-0 flex-1 text-left group cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                          >
                             <p className="text-xs font-semibold text-emerald-800">
                               {item.brand} · Cód. {item.code}
                             </p>
-                            <p className="text-sm font-medium text-stone-800 truncate">
+                            <p className="text-sm font-medium text-stone-800 group-hover:text-emerald-800 truncate transition-colors">
                               {item.name}
                             </p>
-                            <p className="text-xs text-stone-500">{item.variantLabel}</p>
-                          </div>
+                            <p className="text-xs text-stone-500">
+                              {item.variantLabel} · <span className="underline underline-offset-2">Ver detalle</span>
+                            </p>
+                          </button>
                           <button
                             type="button"
                             onClick={() => onRemoveItem(item.id)}

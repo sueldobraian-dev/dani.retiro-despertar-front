@@ -5,9 +5,9 @@ import catalogData from '@/data/indumentaria/catalog.json';
 import type { IndumentariaCatalog } from '@/types/indumentaria';
 
 export const metadata: Metadata = {
-  title: 'Despierta indumentaria holística | Catálogo Yoga & Boho',
+  title: 'Despierta indumentaria holística | Catálogo Activewear & Boho',
   description:
-    'Catálogo de ropa e indumentaria holística de la marca Despierta. Prendas de yoga y estilo boho sueltas. Elegí tus favoritas y coordinamos punto común o visita a domicilio por WhatsApp.',
+    'Catálogo de ropa e indumentaria holística de la marca Despierta. Prendas activewear y estilo boho sueltas. Elegí tus favoritas y coordinamos punto común o visita a domicilio por WhatsApp.',
 };
 
 export default function DespiertaIndumentariaHolisticaPage() {

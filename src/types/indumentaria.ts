@@ -1,4 +1,4 @@
-export type IndumentariaLine = 'yoga' | 'boho';
+export type IndumentariaLine = 'activewear' | 'boho';
 
 export type IndumentariaCategorySlug =
   | 'sets'
