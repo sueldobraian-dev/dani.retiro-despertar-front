@@ -16,7 +16,7 @@ export default function ExperienceNavTabs({
   onTabChange,
 }: ExperienceNavTabsProps) {
   return (
-    <div className="sticky top-[61px] sm:top-[73px] z-40 py-2 mb-6 sm:mb-8 pointer-events-none transition-all duration-300">
+    <div className="sticky top-16 z-40 py-2 mb-6 sm:mb-8 pointer-events-none transition-all duration-300">
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex justify-center">
         <div className="pointer-events-auto flex items-center overflow-x-auto max-w-full flex-nowrap gap-1.5 sm:gap-2 p-1.5 bg-stone-50/80 backdrop-blur-md rounded-full border border-stone-200/80 shadow-lg shadow-stone-900/5 overflow-y-hidden scrollbar-none">
           {capsules.map((cap) => {

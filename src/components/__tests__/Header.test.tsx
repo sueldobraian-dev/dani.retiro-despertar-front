@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import Header from '../Header';
 
 let mockPathname = '/';
@@ -24,23 +24,85 @@ vi.mock('next/link', () => {
 describe('Header Component', () => {
   beforeEach(() => {
     mockPathname = '/';
+    document.body.style.overflow = '';
     vi.stubGlobal('dispatchEvent', vi.fn());
-    // Mock getElementById y scrollIntoView
     const mockElement = {
       scrollIntoView: vi.fn(),
     };
     vi.spyOn(document, 'getElementById').mockReturnValue(mockElement as any);
   });
 
-  it('renders logo and all navigation items', () => {
+  it('renders clean desktop and mobile top bar without redundant Inicio or header social icons', () => {
+    const { container } = render(<Header />);
+
+    const headerEl = container.querySelector('header');
+    expect(headerEl).not.toBeNull();
+
+    const headerQueries = within(headerEl as HTMLElement);
+    expect(headerQueries.getByText('Retiro Despertar')).toBeInTheDocument();
+    expect(headerQueries.getByRole('link', { name: /La Experiencia/i })).toBeInTheDocument();
+    expect(headerQueries.getByRole('link', { name: /Próximos Retiros/i })).toBeInTheDocument();
+    expect(headerQueries.getByRole('button', { name: /Explorar/i })).toBeInTheDocument();
+    expect(headerQueries.getByRole('link', { name: /Indumentaria/i })).toBeInTheDocument();
+    expect(headerQueries.getByRole('button', { name: /Contactanos/i })).toBeInTheDocument();
+    expect(headerQueries.getByRole('link', { name: 'Retiros' })).toBeInTheDocument();
+
+    // No debe haber ítem redundante "Inicio" ni enlaces a redes sociales dentro de <header>
+    expect(headerQueries.queryByRole('link', { name: /^Inicio$/i })).not.toBeInTheDocument();
+    expect(headerQueries.queryByLabelText(/Instagram/i)).not.toBeInTheDocument();
+    expect(headerQueries.queryByLabelText(/Facebook/i)).not.toBeInTheDocument();
+  });
+
+  it('toggles desktop Explorar popover and closes on Escape, outside click, or item selection', () => {
     render(<Header />);
 
-    expect(screen.getByText('Retiro Despertar')).toBeInTheDocument();
-    // Obtener los enlaces por rol y validar que existen múltiples ocurrencias debido al responsive
-    expect(screen.getAllByRole('link', { name: /Inicio/i }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /La Experiencia/i }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /Galería/i }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /Indumentaria/i }).length).toBeGreaterThan(0);
+    const exploreButton = screen.getByRole('button', { name: /Explorar/i });
+    expect(exploreButton).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu', { name: /Opciones de Explorar/i })).not.toBeInTheDocument();
+
+    // Abrir popover
+    fireEvent.click(exploreButton);
+    expect(exploreButton).toHaveAttribute('aria-expanded', 'true');
+
+    const menu = screen.getByRole('menu', { name: /Opciones de Explorar/i });
+    expect(within(menu).getByRole('menuitem', { name: /Galería/i })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /Testimonios/i })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /Beneficios/i })).toBeInTheDocument();
+
+    // Cerrar con Escape
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('menu', { name: /Opciones de Explorar/i })).not.toBeInTheDocument();
+
+    // Abrir y cerrar haciendo click fuera
+    fireEvent.click(exploreButton);
+    expect(screen.getByRole('menu', { name: /Opciones de Explorar/i })).toBeInTheDocument();
+    fireEvent.mouseDown(document.body);
+    expect(screen.queryByRole('menu', { name: /Opciones de Explorar/i })).not.toBeInTheDocument();
+
+    // Abrir y cerrar al hacer click en una opción
+    fireEvent.click(exploreButton);
+    const galeriaItem = within(screen.getByRole('menu', { name: /Opciones de Explorar/i })).getByRole(
+      'menuitem',
+      { name: /Galería/i }
+    );
+    fireEvent.click(galeriaItem);
+    expect(screen.queryByRole('menu', { name: /Opciones de Explorar/i })).not.toBeInTheDocument();
+  });
+
+  it('highlights Explorar on /galeria or /testimonios and Indumentaria on shop route', () => {
+    mockPathname = '/galeria';
+    const { rerender, container } = render(<Header />);
+
+    const headerQueries = within(container.querySelector('header') as HTMLElement);
+    expect(headerQueries.getByRole('button', { name: /Explorar/i })).toHaveClass('text-emerald-800');
+
+    mockPathname = '/testimonios';
+    rerender(<Header />);
+    expect(headerQueries.getByRole('button', { name: /Explorar/i })).toHaveClass('text-emerald-800');
+
+    mockPathname = '/despierta-indumentaria-holistica';
+    rerender(<Header />);
+    expect(headerQueries.getByRole('link', { name: /Indumentaria/i })).toHaveClass('text-emerald-800');
   });
 
   it('dispatches open-whatsapp event when Contactanos button is clicked', () => {
@@ -49,16 +111,21 @@ describe('Header Component', () => {
 
     render(<Header />);
 
-    // Hacemos click en el botón de contactanos (desktop)
-    const contactanosButton = screen.getAllByRole('button', { name: /Contactanos/i })[0];
+    const contactanosButton = screen.getByRole('button', { name: /Contactanos/i });
     fireEvent.click(contactanosButton);
 
     expect(dispatchMock).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'open-whatsapp' })
+      expect.objectContaining({
+        type: 'open-whatsapp',
+        detail: {
+          message:
+            'Hola! Quisiera ponerme en contacto para solicitar más información sobre el Retiro Despertar.',
+        },
+      })
     );
   });
 
-  it('scrolls to element when clicking anchor section links on Home page', () => {
+  it('scrolls smoothly to anchor sections on Home and allows natural page navigation', () => {
     const scrollMock = vi.fn();
     vi.spyOn(document, 'getElementById').mockReturnValue({
       scrollIntoView: scrollMock,
@@ -66,48 +133,90 @@ describe('Header Component', () => {
 
     render(<Header />);
 
-    const retirosLink = screen.getAllByRole('link', { name: /Próximos Retiros/i })[0];
+    const retirosLink = screen.getByRole('link', { name: /Próximos Retiros/i });
     fireEvent.click(retirosLink);
 
     expect(document.getElementById).toHaveBeenCalledWith('proximos-retiros');
     expect(scrollMock).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
-  });
 
-  it('allows natural navigation to /galeria without scrollIntoView', () => {
-    const scrollMock = vi.fn();
-    vi.spyOn(document, 'getElementById').mockReturnValue({
-      scrollIntoView: scrollMock,
-    } as any);
+    scrollMock.mockClear();
 
-    render(<Header />);
+    // Navegación a página dedicada desde Explorar
+    fireEvent.click(screen.getByRole('button', { name: /Explorar/i }));
+    const galeriaMenuItem = within(
+      screen.getByRole('menu', { name: /Opciones de Explorar/i })
+    ).getByRole('menuitem', { name: /Galería/i });
+    fireEvent.click(galeriaMenuItem);
 
-    const galeriaLink = screen.getAllByRole('link', { name: /Galería/i })[0];
-    fireEvent.click(galeriaLink);
+    // Navegación a tienda
+    const shopLink = within(document.querySelector('header') as HTMLElement).getByRole('link', {
+      name: /Indumentaria/i,
+    });
+    fireEvent.click(shopLink);
 
-    // No debe buscar ni hacer scroll a un elemento de galería
     expect(scrollMock).not.toHaveBeenCalled();
   });
 
-  it('toggles mobile menu on drawer button click', () => {
-    const { container } = render(<Header />);
+  it('opens and closes mobile Bottom Sheet with body scroll lock and WhatsApp action', () => {
+    const dispatchMock = vi.fn();
+    vi.stubGlobal('dispatchEvent', dispatchMock);
 
-    const menuButton = screen.getByLabelText(/Abrir menú/i);
-    
-    // Buscar el contenedor del menú móvil
-    const mobileMenuContainer = container.querySelector('.md\\:hidden.fixed');
-    
-    // Inicialmente debe estar colapsado (opacidad 0 y max-h-0)
-    expect(mobileMenuContainer).toHaveClass('opacity-0');
-    expect(mobileMenuContainer).toHaveClass('max-h-0');
+    render(<Header />);
 
-    // Click para abrir
-    fireEvent.click(menuButton);
-    expect(mobileMenuContainer).toHaveClass('opacity-100');
-    expect(mobileMenuContainer).toHaveClass('max-h-screen');
+    const openMenuButton = screen.getByRole('button', { name: 'Abrir menú' });
+    const sheet = screen.getByTestId('mobile-nav-sheet');
+    const backdrop = screen.getByTestId('mobile-nav-backdrop');
 
-    // Click para cerrar
-    fireEvent.click(menuButton);
-    expect(mobileMenuContainer).toHaveClass('opacity-0');
-    expect(mobileMenuContainer).toHaveClass('max-h-0');
+    // Estado inicial cerrado
+    expect(sheet).toHaveClass('translate-y-full');
+    expect(sheet).toHaveAttribute('aria-hidden', 'true');
+    expect(document.body.style.overflow).toBe('');
+
+    // Abrir Bottom Sheet
+    fireEvent.click(openMenuButton);
+    expect(sheet).toHaveClass('translate-y-0');
+    expect(sheet).toHaveAttribute('aria-hidden', 'false');
+    expect(document.body.style.overflow).toBe('hidden');
+
+    // Contenido del Bottom Sheet
+    const sheetQueries = within(sheet);
+    expect(sheetQueries.getByRole('link', { name: /La Experiencia/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Próximos Retiros/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Galería/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Testimonios/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Beneficios/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Indumentaria/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Instagram/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Facebook/i })).toBeInTheDocument();
+    expect(sheetQueries.getByRole('link', { name: /Nuestras Redes/i })).toBeInTheDocument();
+
+    // Cerrar al hacer click en backdrop
+    fireEvent.click(backdrop);
+    expect(sheet).toHaveClass('translate-y-full');
+    expect(sheet).toHaveAttribute('aria-hidden', 'true');
+    expect(document.body.style.overflow).toBe('');
+
+    // Abrir nuevamente y cerrar con botón de cierre dentro del sheet
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    expect(sheet).toHaveClass('translate-y-0');
+    fireEvent.click(sheetQueries.getByRole('button', { name: 'Cerrar menú' }));
+    expect(sheet).toHaveClass('translate-y-full');
+    expect(document.body.style.overflow).toBe('');
+
+    // Abrir nuevamente y cerrar con Escape
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    expect(sheet).toHaveClass('translate-y-0');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(sheet).toHaveClass('translate-y-full');
+    expect(document.body.style.overflow).toBe('');
+
+    // Abrir y pulsar Consultar por WhatsApp
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    fireEvent.click(sheetQueries.getByRole('button', { name: /Consultar por WhatsApp/i }));
+    expect(dispatchMock).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'open-whatsapp' })
+    );
+    expect(sheet).toHaveClass('translate-y-full');
+    expect(document.body.style.overflow).toBe('');
   });
 });
