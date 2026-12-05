@@ -63,13 +63,21 @@ describe('indumentaria unified catalog.json integrity', () => {
     expect(catalog.summary).toEqual({
       totalItems: 31,
       totalUnits: 38,
-      itemsWithPhotos: 21,
-      itemsPendingPhotos: 10,
-      totalPhotos: 115,
+      itemsWithPhotos: 25,
+      itemsPendingPhotos: 6,
+      totalPhotos: 123,
     });
     expect(catalog.items).toHaveLength(31);
     expect(catalog.brands.some((b) => b.slug === 'despierta' && b.name === 'Despierta')).toBe(true);
     expect(catalog.brands.some((b) => /lolelole/i.test(b.slug) || /lolelole/i.test(b.name))).toBe(false);
+
+    const tajMahalBrand = catalog.brands.find((b) => b.slug === 'taj-mahal');
+    expect(tajMahalBrand?.photoCount).toBe(8);
+    for (const id of ['taj-mahal-k06', 'taj-mahal-k04', 'taj-mahal-sk16', 'taj-mahal-sk8']) {
+      const item = catalog.items.find((i) => i.id === id);
+      expect(item?.hasPhotos).toBe(true);
+      expect(item?.images).toHaveLength(2);
+    }
   });
 
   it('has unique IDs, positive public retail prices, Dynamic Folder Mode publicIds, and zero cost/margin leaks', () => {

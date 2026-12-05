@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-30T02:14:11.799Z",
+  "generatedAt": "2026-12-05T17:27:59.034Z",
   "currency": "ARS",
   "cloudinary": {
     "baseFolder": "despierta-indumentaria",
@@ -24,7 +24,7 @@
       "name": "TAJ MAHAL",
       "itemCount": 7,
       "unitCount": 10,
-      "photoCount": 0
+      "photoCount": 8
     },
     {
       "slug": "k-lipso",
@@ -84,9 +84,9 @@
   "summary": {
     "totalItems": 31,
     "totalUnits": 38,
-    "itemsWithPhotos": 21,
-    "itemsPendingPhotos": 10,
-    "totalPhotos": 115
+    "itemsWithPhotos": 25,
+    "itemsPendingPhotos": 6,
+    "totalPhotos": 123
   },
   "items": [
     {
@@ -683,9 +683,27 @@
       "priceArs": 56700,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
-      "hasPhotos": false,
-      "primaryImage": null,
-      "images": []
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "taj-mahal-k06-surtido-vestido-01",
+        "fileName": "taj-mahal-k06-surtido-vestido-01.jpg",
+        "format": "jpg",
+        "alt": "TAJ MAHAL Vestido K06 - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "taj-mahal-k06-surtido-vestido-01",
+          "fileName": "taj-mahal-k06-surtido-vestido-01.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Vestido K06 - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "taj-mahal-k06-surtido-vestido-02",
+          "fileName": "taj-mahal-k06-surtido-vestido-02.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Vestido K06 - Único/Surtido (foto 2)"
+        }
+      ]
     },
     {
       "id": "taj-mahal-k04",
@@ -703,9 +721,27 @@
       "priceArs": 35700,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
-      "hasPhotos": false,
-      "primaryImage": null,
-      "images": []
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "taj-mahal-k04-surtido-top-blockprint-01",
+        "fileName": "taj-mahal-k04-surtido-top-blockprint-01.jpg",
+        "format": "jpg",
+        "alt": "TAJ MAHAL Top Blockprint K04 - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "taj-mahal-k04-surtido-top-blockprint-01",
+          "fileName": "taj-mahal-k04-surtido-top-blockprint-01.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Top Blockprint K04 - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "taj-mahal-k04-surtido-top-blockprint-02",
+          "fileName": "taj-mahal-k04-surtido-top-blockprint-02.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Top Blockprint K04 - Único/Surtido (foto 2)"
+        }
+      ]
     },
     {
       "id": "taj-mahal-sk16",
@@ -723,9 +759,27 @@
       "priceArs": 48300,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
-      "hasPhotos": false,
-      "primaryImage": null,
-      "images": []
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "taj-mahal-sk16-surtido-vestido-01",
+        "fileName": "taj-mahal-sk16-surtido-vestido-01.jpg",
+        "format": "jpg",
+        "alt": "TAJ MAHAL Vestido SK16 - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "taj-mahal-sk16-surtido-vestido-01",
+          "fileName": "taj-mahal-sk16-surtido-vestido-01.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Vestido SK16 - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "taj-mahal-sk16-surtido-vestido-02",
+          "fileName": "taj-mahal-sk16-surtido-vestido-02.jpg",
+          "format": "jpg",
+          "alt": "TAJ MAHAL Vestido SK16 - Único/Surtido (foto 2)"
+        }
+      ]
     },
     {
       "id": "taj-mahal-sk22",
@@ -803,9 +857,27 @@
       "priceArs": 54600,
       "isPromo": false,
       "cloudinaryFolder": "despierta-indumentaria",
-      "hasPhotos": false,
-      "primaryImage": null,
-      "images": []
+      "hasPhotos": true,
+      "primaryImage": {
+        "publicId": "taj-mahal-sk8-surtido-pollera-de-seda-01",
+        "fileName": "taj-mahal-sk8-surtido-pollera-de-seda-01.png",
+        "format": "png",
+        "alt": "TAJ MAHAL Pollera de Seda SK8 - Único/Surtido (foto 1)"
+      },
+      "images": [
+        {
+          "publicId": "taj-mahal-sk8-surtido-pollera-de-seda-01",
+          "fileName": "taj-mahal-sk8-surtido-pollera-de-seda-01.png",
+          "format": "png",
+          "alt": "TAJ MAHAL Pollera de Seda SK8 - Único/Surtido (foto 1)"
+        },
+        {
+          "publicId": "taj-mahal-sk8-surtido-pollera-de-seda-02",
+          "fileName": "taj-mahal-sk8-surtido-pollera-de-seda-02.png",
+          "format": "png",
+          "alt": "TAJ MAHAL Pollera de Seda SK8 - Único/Surtido (foto 2)"
+        }
+      ]
     },
     {
       "id": "k-lipso-t0257",

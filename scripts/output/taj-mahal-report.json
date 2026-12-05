@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-12-05T17:06:58.992Z",
+  "sourcePdf": "public/13 Noviembre Taj Mahal SS.pdf",
+  "totalPdfPages": 220,
+  "summary": {
+    "targetSkus": 7,
+    "foundSkus": 4,
+    "missingSkus": 3,
+    "extractedPhotos": 8
+  },
+  "items": [
+    {
+      "id": "taj-mahal-k06",
+      "code": "K06",
+      "name": "Vestido K06",
+      "status": "found",
+      "matchedPages": [
+        {
+          "pageNumber": 120,
+          "captionWithoutPrice": ""
+        },
+        {
+          "pageNumber": 121,
+          "captionWithoutPrice": "BLOCK PRINT | VESTIDO | K06 | UNICO TALLE | |"
+        }
+      ],
+      "extractedFiles": [
+        {
+          "pageNumber": 120,
+          "objNum": 2669,
+          "width": 1024,
+          "height": 1536,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-k06-surtido-vestido-01.jpg"
+        },
+        {
+          "pageNumber": 121,
+          "objNum": 2673,
+          "width": 1024,
+          "height": 1536,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-k06-surtido-vestido-02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-k04",
+      "code": "K04",
+      "name": "Top Blockprint K04",
+      "status": "found",
+      "matchedPages": [
+        {
+          "pageNumber": 126,
+          "captionWithoutPrice": "K04 TOP | K11 POLLERA1 | |"
+        },
+        {
+          "pageNumber": 127,
+          "captionWithoutPrice": "AGOTADO |"
+        }
+      ],
+      "extractedFiles": [
+        {
+          "pageNumber": 126,
+          "objNum": 2702,
+          "width": 1086,
+          "height": 1448,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-k04-surtido-top-blockprint-01.jpg"
+        },
+        {
+          "pageNumber": 127,
+          "objNum": 2707,
+          "width": 1254,
+          "height": 1254,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-k04-surtido-top-blockprint-02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-sk16",
+      "code": "SK16",
+      "name": "Vestido SK16",
+      "status": "found",
+      "matchedPages": [
+        {
+          "pageNumber": 16,
+          "captionWithoutPrice": "VESTIDO DE SEDA | TALLE UNICO | |"
+        },
+        {
+          "pageNumber": 17,
+          "captionWithoutPrice": "SK16BLOCK PRINT | VESTIDO | TALLE UNICO | |"
+        }
+      ],
+      "extractedFiles": [
+        {
+          "pageNumber": 16,
+          "objNum": 2146,
+          "width": 941,
+          "height": 1672,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-sk16-surtido-vestido-01.jpg"
+        },
+        {
+          "pageNumber": 17,
+          "objNum": 2151,
+          "width": 1055,
+          "height": 1491,
+          "filter": "DCTDecode",
+          "fileName": "taj-mahal-sk16-surtido-vestido-02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "taj-mahal-sk22",
+      "code": "SK22",
+      "name": "Blusa SK22",
+      "status": "missing",
+      "matchedPages": [],
+      "extractedFiles": []
+    },
+    {
+      "id": "taj-mahal-sk23",
+      "code": "SK23",
+      "name": "Pollera Corta SK23",
+      "status": "missing",
+      "matchedPages": [],
+      "extractedFiles": []
+    },
+    {
+      "id": "taj-mahal-sk24",
+      "code": "SK24",
+      "name": "Top SK24",
+      "status": "missing",
+      "matchedPages": [],
+      "extractedFiles": []
+    },
+    {
+      "id": "taj-mahal-sk8",
+      "code": "SK8",
+      "name": "Pollera de Seda SK8",
+      "status": "found",
+      "matchedPages": [
+        {
+          "pageNumber": 32,
+          "captionWithoutPrice": ""
+        },
+        {
+          "pageNumber": 33,
+          "captionWithoutPrice": "SK8 | POLLERA | TALLE SM/LXL | |"
+        }
+      ],
+      "extractedFiles": [
+        {
+          "pageNumber": 32,
+          "objNum": 2220,
+          "width": 931,
+          "height": 1369,
+          "filter": "FlateDecode",
+          "fileName": "taj-mahal-sk8-surtido-pollera-de-seda-01.png"
+        },
+        {
+          "pageNumber": 33,
+          "objNum": 2224,
+          "width": 1015,
+          "height": 760,
+          "filter": "FlateDecode",
+          "fileName": "taj-mahal-sk8-surtido-pollera-de-seda-02.png"
+        }
+      ]
+    }
+  ]
+}

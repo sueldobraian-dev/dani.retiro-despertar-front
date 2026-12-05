@@ -75,14 +75,14 @@ describe('indumentariaCatalog filters and sorting', () => {
       ...DEFAULT_FILTERS,
       onlyWithPhotos: true,
     });
-    expect(withPhotos).toHaveLength(21);
+    expect(withPhotos).toHaveLength(25);
     expect(withPhotos.every((i) => i.hasPhotos)).toBe(true);
   });
 
   it('sorts featured with photographed items first, plus price-asc, price-desc, and name-asc', () => {
     const featured = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'featured' });
     const firstNoPhotoIdx = featured.findIndex((i) => !i.hasPhotos);
-    expect(firstNoPhotoIdx).toBe(21);
+    expect(firstNoPhotoIdx).toBe(25);
     expect(featured.slice(0, firstNoPhotoIdx).every((i) => i.hasPhotos)).toBe(true);
 
     const priceAsc = filterAndSortCatalog(items, { ...DEFAULT_FILTERS, sortBy: 'price-asc' });
