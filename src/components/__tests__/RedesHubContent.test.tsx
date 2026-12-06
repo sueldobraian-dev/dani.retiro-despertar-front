@@ -1,10 +1,10 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import RedesHubContent, { buildTrackedUrl } from '../RedesHubContent';
 
 vi.mock('next/image', () => ({
-  default: ({ alt, src, fill, priority, ...props }: any) => (
+  default: ({ alt, src, fill, priority, sizes, ...props }: any) => (
     <img alt={alt} src={src} {...props} />
   ),
 }));
@@ -18,7 +18,7 @@ describe('RedesHubContent Component', () => {
     });
   });
 
-  it('renders all 4 official links with their exact target URLs', () => {
+  it('renders all 6 official links across the 3 ventures with exact target URLs and external attributes', () => {
     render(<RedesHubContent />);
 
     const circuloManosImg = screen.getByRole('img', {
@@ -35,6 +35,7 @@ describe('RedesHubContent Component', () => {
       name: /Web Oficial Retiro Despertar/i,
     });
     expect(sitioLink).toHaveAttribute('href', 'https://retiro-despertar.vercel.app/#inicio');
+    expect(sitioLink).not.toHaveAttribute('target', '_blank');
 
     const catalogoLink = screen.getByRole('link', {
       name: /Despierta Indumentaria Holística/i,
@@ -43,6 +44,7 @@ describe('RedesHubContent Component', () => {
       'href',
       'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica'
     );
+    expect(catalogoLink).not.toHaveAttribute('target', '_blank');
 
     const igRetirosLink = screen.getByRole('link', {
       name: /Despertar Retiro @despertar\.retiroholistico/i,
@@ -51,11 +53,85 @@ describe('RedesHubContent Component', () => {
       'href',
       'https://www.instagram.com/despertar.retiroholistico'
     );
+    expect(igRetirosLink).toHaveAttribute('target', '_blank');
+    expect(igRetirosLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const igRopaLink = screen.getByRole('link', {
       name: /Despierta Indumentaria @despierta\.ropa/i,
     });
     expect(igRopaLink).toHaveAttribute('href', 'https://www.instagram.com/despierta.ropa');
+    expect(igRopaLink).toHaveAttribute('target', '_blank');
+    expect(igRopaLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const acWebLink = screen.getByRole('link', {
+      name: /Web Mayorista ACinturones/i,
+    });
+    expect(acWebLink).toHaveAttribute('href', 'https://ac-cinturones.vercel.app/');
+    expect(acWebLink).toHaveAttribute('target', '_blank');
+    expect(acWebLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const acIgLink = screen.getByRole('link', {
+      name: /ACinturones @ac\.cinturonesarg/i,
+    });
+    expect(acIgLink).toHaveAttribute('href', 'https://www.instagram.com/ac.cinturonesarg');
+    expect(acIgLink).toHaveAttribute('target', '_blank');
+    expect(acIgLink).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('renders mobile rows with icon-only Instagram on the left and Website with name and description on the right, expanding vertically on desktop', () => {
+    render(<RedesHubContent />);
+
+    const ventureCases = [
+      {
+        regionName: 'Retiro Despertar',
+        igPattern: /@despertar\.retiroholistico/i,
+        webPattern: /Web Oficial Retiro Despertar/i,
+      },
+      {
+        regionName: 'Despierta Indumentaria Holística',
+        igPattern: /@despierta\.ropa/i,
+        webPattern: /Catálogo Despierta Indumentaria Holística/i,
+      },
+      {
+        regionName: 'ACinturones',
+        igPattern: /@ac\.cinturonesarg/i,
+        webPattern: /Web Mayorista ACinturones/i,
+      },
+    ];
+
+    for (const venture of ventureCases) {
+      const section = screen.getByRole('region', { name: venture.regionName });
+      expect(section.className).toContain('flex');
+      expect(section.className).toContain('items-center');
+      expect(section.className).toContain('md:items-stretch');
+      expect(section.className).toContain('md:flex-col');
+
+      const links = within(section).getAllByRole('link');
+      expect(links).toHaveLength(2);
+
+      const igLink = within(section).getByRole('link', { name: venture.igPattern });
+      const webLink = within(section).getByRole('link', { name: venture.webPattern });
+
+      expect(igLink.className).toContain('order-1');
+      expect(igLink.className).toContain('md:order-2');
+      expect(igLink.className).toContain('aspect-square');
+      expect(igLink.className).toContain('w-16');
+      expect(igLink.className).toContain('h-16');
+      expect(igLink.className).toContain('md:aspect-auto');
+      expect(igLink.querySelector('span.md\\:hidden')).toBeNull();
+      const igDesktopDetails = igLink.querySelector('.sr-only.md\\:not-sr-only');
+      expect(igDesktopDetails).not.toBeNull();
+
+      expect(webLink.className).toContain('order-2');
+      expect(webLink.className).toContain('md:order-1');
+      expect(webLink.className).toContain('flex-1');
+
+      const webHeading = within(webLink).getByRole('heading', { level: 2 });
+      const webDescription = webLink.querySelector('p');
+      expect(webDescription).not.toBeNull();
+      expect(webHeading.closest('.sr-only')).toBeNull();
+      expect(webDescription!.closest('.sr-only')).toBeNull();
+    }
   });
 
   it('copies the official /redes link when clicking the share icon button and does not expose internal QR tools', async () => {
@@ -103,5 +179,13 @@ describe('RedesHubContent Component', () => {
         'utm_source=panfleto&utm_medium=qr'
       )
     ).toBe('https://www.instagram.com/despierta.ropa');
+
+    expect(
+      buildTrackedUrl(
+        'https://ac-cinturones.vercel.app/',
+        true,
+        'utm_source=panfleto&utm_medium=qr'
+      )
+    ).toBe('https://ac-cinturones.vercel.app/');
   });
 });
