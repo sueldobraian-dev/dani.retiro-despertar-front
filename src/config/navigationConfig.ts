@@ -6,10 +6,12 @@ export interface NavItemConfig {
   id: string;
   label: string;
   shortLabel?: string;
+  badge?: string;
   description?: string;
   path: string;
   type: NavItemType;
   group: NavItemGroup;
+  featured?: boolean;
   enabled: boolean;
 }
 
@@ -43,10 +45,12 @@ export const NAV_ITEMS_CONFIG: NavItemConfig[] = [
   {
     id: 'experiencia',
     label: 'La Experiencia',
+    badge: 'El Retiro',
     description: 'Yoga, Reiki, Constelaciones y Chef',
     path: '/experiencia',
     type: 'page',
     group: 'primary',
+    featured: true,
     enabled: true,
   },
   {
@@ -90,10 +94,12 @@ export const NAV_ITEMS_CONFIG: NavItemConfig[] = [
     id: 'indumentaria',
     label: 'Indumentaria',
     shortLabel: 'Indumentaria',
+    badge: 'Tienda',
     description: 'Ropa consciente para tu práctica',
     path: '/despierta-indumentaria-holistica',
     type: 'page',
     group: 'shop',
+    featured: true,
     enabled: true,
   },
 ];
@@ -110,6 +116,14 @@ export const EXPLORE_NAV_ITEMS: NavItemConfig[] = ACTIVE_NAV_ITEMS.filter(
 
 export const SHOP_NAV_ITEMS: NavItemConfig[] = ACTIVE_NAV_ITEMS.filter(
   (item) => item.group === 'shop'
+);
+
+export const FEATURED_NAV_ITEMS: NavItemConfig[] = ACTIVE_NAV_ITEMS.filter(
+  (item) => item.featured
+);
+
+export const SECONDARY_MOBILE_NAV_ITEMS: NavItemConfig[] = ACTIVE_NAV_ITEMS.filter(
+  (item) => !item.featured
 );
 
 export const MOBILE_QUICK_ACTION_ITEM: NavItemConfig | undefined = ACTIVE_NAV_ITEMS.find(

@@ -89,11 +89,28 @@ describe('Header Component', () => {
     expect(screen.queryByRole('menu', { name: /Opciones de Explorar/i })).not.toBeInTheDocument();
   });
 
-  it('highlights Explorar on /galeria or /testimonios and Indumentaria on shop route', () => {
-    mockPathname = '/galeria';
+  it('highlights featured desktop pills for La Experiencia and Indumentaria and highlights Explorar on subroutes', () => {
     const { rerender, container } = render(<Header />);
 
     const headerQueries = within(container.querySelector('header') as HTMLElement);
+    const experienciaLink = headerQueries.getByRole('link', { name: /La Experiencia/i });
+    const indumentariaLink = headerQueries.getByRole('link', { name: /Indumentaria/i });
+
+    expect(experienciaLink).toHaveClass('bg-emerald-50/90');
+    expect(experienciaLink).not.toHaveAttribute('aria-current');
+    expect(indumentariaLink).toHaveClass('bg-amber-50/95');
+    expect(indumentariaLink).not.toHaveAttribute('aria-current');
+
+    mockPathname = '/experiencia';
+    rerender(<Header />);
+    expect(headerQueries.getByRole('link', { name: /La Experiencia/i })).toHaveClass('bg-emerald-800');
+    expect(headerQueries.getByRole('link', { name: /La Experiencia/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+
+    mockPathname = '/galeria';
+    rerender(<Header />);
     expect(headerQueries.getByRole('button', { name: /Explorar/i })).toHaveClass('text-emerald-800');
 
     mockPathname = '/testimonios';
@@ -102,7 +119,11 @@ describe('Header Component', () => {
 
     mockPathname = '/despierta-indumentaria-holistica';
     rerender(<Header />);
-    expect(headerQueries.getByRole('link', { name: /Indumentaria/i })).toHaveClass('text-emerald-800');
+    expect(headerQueries.getByRole('link', { name: /Indumentaria/i })).toHaveClass('bg-amber-700');
+    expect(headerQueries.getByRole('link', { name: /Indumentaria/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
   });
 
   it('dispatches open-whatsapp event when Contactanos button is clicked', () => {
@@ -178,14 +199,27 @@ describe('Header Component', () => {
     expect(sheet).toHaveAttribute('aria-hidden', 'false');
     expect(document.body.style.overflow).toBe('hidden');
 
-    // Contenido del Bottom Sheet
+    // Contenido del Bottom Sheet: Destacados (La Experiencia e Indumentaria) y Explorar (4 secundarios)
     const sheetQueries = within(sheet);
-    expect(sheetQueries.getByRole('link', { name: /La Experiencia/i })).toBeInTheDocument();
-    expect(sheetQueries.getByRole('link', { name: /Próximos Retiros/i })).toBeInTheDocument();
-    expect(sheetQueries.getByRole('link', { name: /Galería/i })).toBeInTheDocument();
-    expect(sheetQueries.getByRole('link', { name: /Testimonios/i })).toBeInTheDocument();
-    expect(sheetQueries.getByRole('link', { name: /Beneficios/i })).toBeInTheDocument();
-    expect(sheetQueries.getByRole('link', { name: /Indumentaria/i })).toBeInTheDocument();
+    const featuredSection = sheetQueries.getByRole('region', { name: 'Destacados' });
+    const exploreSection = sheetQueries.getByRole('region', { name: 'Explorar' });
+
+    expect(
+      within(featuredSection).getByRole('link', { name: /La Experiencia/i })
+    ).toBeInTheDocument();
+    expect(within(featuredSection).getByText('El Retiro')).toBeInTheDocument();
+    expect(
+      within(featuredSection).getByRole('link', { name: /Indumentaria/i })
+    ).toBeInTheDocument();
+    expect(within(featuredSection).getByText('Tienda')).toBeInTheDocument();
+
+    expect(
+      within(exploreSection).getByRole('link', { name: /Próximos Retiros/i })
+    ).toBeInTheDocument();
+    expect(within(exploreSection).getByRole('link', { name: /Galería/i })).toBeInTheDocument();
+    expect(within(exploreSection).getByRole('link', { name: /Testimonios/i })).toBeInTheDocument();
+    expect(within(exploreSection).getByRole('link', { name: /Beneficios/i })).toBeInTheDocument();
+
     expect(sheetQueries.getByRole('link', { name: /Instagram/i })).toBeInTheDocument();
     expect(sheetQueries.getByRole('link', { name: /Facebook/i })).toBeInTheDocument();
     expect(sheetQueries.getByRole('link', { name: /Nuestras Redes/i })).toBeInTheDocument();

@@ -22,9 +22,11 @@ import DespertarIcon from './DespertarIcon';
 import {
   ACTIVE_NAV_ITEMS,
   EXPLORE_NAV_ITEMS,
+  FEATURED_NAV_ITEMS,
   MOBILE_QUICK_ACTION_ITEM,
   NavItemConfig,
   PRIMARY_NAV_ITEMS,
+  SECONDARY_MOBILE_NAV_ITEMS,
   SHOP_NAV_ITEMS,
 } from '@/config/navigationConfig';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
@@ -48,6 +50,57 @@ const NAV_ICON_MAP: Record<string, NavIconComponent> = {
   testimonios: Heart,
   beneficios: Sparkles,
   indumentaria: ShoppingBag,
+};
+
+interface DesktopFeaturedStyle {
+  inactive: string;
+  active: string;
+  iconInactive: string;
+  iconActive: string;
+}
+
+const DESKTOP_FEATURED_STYLES: Record<string, DesktopFeaturedStyle> = {
+  experiencia: {
+    inactive:
+      'bg-emerald-50/90 border-emerald-200/90 text-emerald-900 hover:bg-emerald-100/90 hover:border-emerald-300 shadow-sm shadow-emerald-950/5',
+    active: 'bg-emerald-800 border-emerald-800 text-stone-50 shadow-sm shadow-emerald-950/15',
+    iconInactive: 'text-emerald-700',
+    iconActive: 'text-emerald-100',
+  },
+  indumentaria: {
+    inactive:
+      'bg-amber-50/95 border-amber-200/90 text-amber-950 hover:bg-amber-100/90 hover:border-amber-300 shadow-sm shadow-amber-950/5',
+    active: 'bg-amber-700 border-amber-700 text-stone-50 shadow-sm shadow-amber-950/15',
+    iconInactive: 'text-amber-700',
+    iconActive: 'text-amber-100',
+  },
+};
+
+interface MobileFeaturedCardStyle {
+  cardInactive: string;
+  cardActive: string;
+  iconBox: string;
+  badge: string;
+  arrow: string;
+}
+
+const MOBILE_FEATURED_CARD_STYLES: Record<string, MobileFeaturedCardStyle> = {
+  experiencia: {
+    cardInactive:
+      'bg-gradient-to-br from-emerald-50/90 via-white to-stone-50 border-emerald-200/90 hover:border-emerald-300 shadow-sm shadow-emerald-950/5',
+    cardActive: 'bg-emerald-100/70 border-emerald-400 shadow-sm shadow-emerald-950/10',
+    iconBox: 'bg-emerald-700 text-stone-50 shadow-sm',
+    badge: 'bg-emerald-100 text-emerald-800',
+    arrow: 'text-emerald-700',
+  },
+  indumentaria: {
+    cardInactive:
+      'bg-gradient-to-br from-amber-50/90 via-white to-stone-50 border-amber-200/90 hover:border-amber-300 shadow-sm shadow-amber-950/5',
+    cardActive: 'bg-amber-100/70 border-amber-400 shadow-sm shadow-amber-950/10',
+    iconBox: 'bg-amber-700 text-stone-50 shadow-sm',
+    badge: 'bg-amber-100 text-amber-800',
+    arrow: 'text-amber-700',
+  },
 };
 
 function getNavIcon(id: string): NavIconComponent {
@@ -179,11 +232,6 @@ export default function Header() {
     }
   };
 
-  const mobileExploreAndShopItems = useMemo(
-    () => [...EXPLORE_NAV_ITEMS, ...SHOP_NAV_ITEMS],
-    []
-  );
-
   return (
     <>
       <header
@@ -209,14 +257,39 @@ export default function Header() {
           </Link>
 
           {/* Navegación Desktop */}
-          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-6 xl:gap-7">
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-5 xl:gap-6">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
+              const featuredStyle = item.featured ? DESKTOP_FEATURED_STYLES[item.id] : undefined;
+
+              if (featuredStyle) {
+                const Icon = getNavIcon(item.id);
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.path}
+                    onClick={(e) => handleNavClick(e, item)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-sm font-semibold tracking-wide transition-all duration-200 whitespace-nowrap ${
+                      isActive ? featuredStyle.active : featuredStyle.inactive
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? featuredStyle.iconActive : featuredStyle.iconInactive
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              }
+
               return (
                 <Link
                   key={item.id}
                   href={item.path}
                   onClick={(e) => handleNavClick(e, item)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`text-sm font-medium tracking-wide transition-colors duration-300 relative py-1 whitespace-nowrap ${
                     isActive
                       ? 'text-emerald-800 font-semibold'
@@ -304,22 +377,25 @@ export default function Header() {
 
             {SHOP_NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
+              const featuredStyle =
+                DESKTOP_FEATURED_STYLES[item.id] || DESKTOP_FEATURED_STYLES.indumentaria;
+              const Icon = getNavIcon(item.id);
               return (
                 <Link
                   key={item.id}
                   href={item.path}
                   onClick={(e) => handleNavClick(e, item)}
-                  className={`flex items-center gap-1.5 text-sm font-medium tracking-wide transition-colors duration-300 relative py-1 whitespace-nowrap ${
-                    isActive
-                      ? 'text-emerald-800 font-semibold'
-                      : 'text-stone-700 hover:text-emerald-800'
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-sm font-semibold tracking-wide transition-all duration-200 whitespace-nowrap ${
+                    isActive ? featuredStyle.active : featuredStyle.inactive
                   }`}
                 >
-                  <ShoppingBag className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${
+                      isActive ? featuredStyle.iconActive : featuredStyle.iconInactive
+                    }`}
+                  />
                   <span>{item.label}</span>
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-emerald-700 rounded-full" />
-                  )}
                 </Link>
               );
             })}
@@ -410,90 +486,88 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Bloque principal: El Retiro */}
-          <section aria-label="El Retiro" className="space-y-2">
+          {/* Bloque principal destacado: La Experiencia e Indumentaria */}
+          <section aria-label="Destacados" className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 px-1">
-              El Retiro
+              Destacados
             </p>
-            <div className="space-y-2">
-              {PRIMARY_NAV_ITEMS.map((item) => {
+            <div className="space-y-2.5">
+              {FEATURED_NAV_ITEMS.map((item) => {
                 const Icon = getNavIcon(item.id);
                 const isActive = activeSection === item.id;
+                const cardStyle =
+                  MOBILE_FEATURED_CARD_STYLES[item.id] || MOBILE_FEATURED_CARD_STYLES.experiencia;
                 return (
                   <Link
                     key={item.id}
                     href={item.path}
                     onClick={(e) => handleNavClick(e, item)}
-                    className={`flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition-colors duration-200 ${
-                      isActive
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                        : 'bg-white border-stone-200/80 text-stone-800 hover:border-emerald-200'
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex items-center justify-between gap-3 p-4 rounded-2xl border transition-colors duration-200 ${
+                      isActive ? cardStyle.cardActive : cardStyle.cardInactive
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                          isActive
-                            ? 'bg-emerald-700 text-stone-50'
-                            : 'bg-stone-100 text-emerald-800'
-                        }`}
+                        className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${cardStyle.iconBox}`}
                       >
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold leading-snug">{item.label}</div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[15px] font-bold text-stone-900 leading-snug">
+                            {item.label}
+                          </span>
+                          {item.badge && (
+                            <span
+                              className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${cardStyle.badge}`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
                         {item.description && (
-                          <p className="text-xs text-stone-500 truncate mt-0.5">
+                          <p className="text-xs text-stone-600 truncate mt-0.5">
                             {item.description}
                           </p>
                         )}
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+                    <ArrowRight className={`w-4 h-4 shrink-0 ${cardStyle.arrow}`} />
                   </Link>
                 );
               })}
             </div>
           </section>
 
-          {/* Grilla 2x2: Explorar + Indumentaria */}
+          {/* Grilla 2x2: Explorar (Retiros, Galería, Testimonios, Beneficios) */}
           <section aria-label="Explorar" className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 px-1">
               Explorar
             </p>
             <div className="grid grid-cols-2 gap-2.5">
-              {mobileExploreAndShopItems.map((item) => {
+              {SECONDARY_MOBILE_NAV_ITEMS.map((item) => {
                 const Icon = getNavIcon(item.id);
                 const isActive = activeSection === item.id;
-                const isShop = item.group === 'shop';
-
-                let tileClasses =
-                  'bg-white border-stone-200/80 text-stone-700 hover:border-stone-300';
-                if (isActive) {
-                  tileClasses = 'bg-emerald-50 border-emerald-200 text-emerald-900';
-                } else if (isShop) {
-                  tileClasses =
-                    'bg-amber-50/70 border-amber-200/80 text-stone-800 hover:border-amber-300';
-                }
+                const tileClasses = isActive
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  : 'bg-white border-stone-200/80 text-stone-700 hover:border-stone-300';
 
                 return (
                   <Link
                     key={item.id}
                     href={item.path}
                     onClick={(e) => handleNavClick(e, item)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-2.5 p-3.5 rounded-2xl border transition-colors duration-200 ${tileClasses}`}
                   >
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isActive
-                          ? 'text-emerald-800'
-                          : isShop
-                            ? 'text-amber-700'
-                            : 'text-emerald-700'
+                        isActive ? 'text-emerald-800' : 'text-emerald-700'
                       }`}
                     />
-                    <span className="text-sm font-semibold truncate">
-                      {item.shortLabel || item.label}
+                    <span className="text-xs sm:text-sm font-medium truncate">
+                      {item.label}
                     </span>
                   </Link>
                 );
