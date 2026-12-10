@@ -1,6 +1,6 @@
 import React from 'react';
-import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import DespiertaIndumentariaHolisticaPage from '../page';
 
 vi.mock('next/navigation', () => ({
@@ -32,8 +32,30 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     ).toBeInTheDocument();
   };
 
+  const originalShare = navigator.share;
+  const originalClipboard = navigator.clipboard;
+  const setupReplaceState = window.history.replaceState;
+
   beforeEach(() => {
     window.localStorage.clear();
+    window.history.replaceState = (...args: Parameters<History['replaceState']>) =>
+      window.History.prototype.replaceState.apply(window.history, args);
+    window.history.replaceState(null, '', '/despierta-indumentaria-holistica');
+  });
+
+  afterEach(() => {
+    window.history.replaceState = setupReplaceState;
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: originalShare,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: originalClipboard,
+    });
+    vi.restoreAllMocks();
   });
 
   it('renders the brand heading, logo, non-online sale banner, and navigation links', () => {
@@ -255,5 +277,139 @@ describe('DespiertaIndumentariaHolisticaPage Component', () => {
     expect(
       screen.queryByRole('dialog', { name: /Vista ampliada de SET Top \+ Calza Larga 6116/i })
     ).not.toBeInTheDocument();
+  }, 15000);
+
+  it('syncs the producto query param when opening and closing a product modal', () => {
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    expect(window.location.search).toBe('');
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Ver fotos de SET Top \+ Calza Larga 6116/i })
+    );
+
+    expect(screen.getByRole('dialog', { name: 'SET Top + Calza Larga 6116' })).toBeInTheDocument();
+    expect(window.location.search).toBe('?producto=despierta-6116-choco-l');
+    expect(window.location.search).not.toMatch(/lolelole/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /Cerrar detalle de prenda/i }));
+
+    expect(
+      screen.queryByRole('dialog', { name: 'SET Top + Calza Larga 6116' })
+    ).not.toBeInTheDocument();
+    expect(window.location.search).toBe('');
+  }, 15000);
+
+  it('auto-opens the product modal from ?producto= deep link while preserving unrelated params', () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/despierta-indumentaria-holistica?utm_source=instagram&producto=despierta-6116-choco-l'
+    );
+
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    const modal = screen.getByRole('dialog', { name: 'SET Top + Calza Larga 6116' });
+    expect(modal).toBeInTheDocument();
+
+    fireEvent.click(within(modal).getByRole('button', { name: /Cerrar detalle de prenda/i }));
+    expect(window.location.search).toBe('?utm_source=instagram');
+  }, 15000);
+
+  it('resolves deep link by product code, normalizes the URL slug, and ignores unknown products', () => {
+    window.history.replaceState(null, '', '/despierta-indumentaria-holistica?producto=T0257');
+
+    const { unmount } = render(<DespiertaIndumentariaHolisticaPage />);
+
+    expect(
+      screen.getByRole('dialog', { name: 'Pantalón plisado con elástico' })
+    ).toBeInTheDocument();
+    expect(window.location.search).toBe('?producto=k-lipso-t0257');
+
+    unmount();
+
+    window.history.replaceState(null, '', '/despierta-indumentaria-holistica?producto=no-existe');
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expectShowingCount(31, 31);
+  }, 15000);
+
+  it('shares product link from the modal using clipboard fallback and native Web Share API', async () => {
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: { writeText: writeTextMock },
+    });
+
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Ver fotos de SET Top \+ Calza Larga 6116/i })
+    );
+    const modal = screen.getByRole('dialog', { name: 'SET Top + Calza Larga 6116' });
+
+    fireEvent.click(within(modal).getByRole('button', { name: /Compartir prenda/i }));
+
+    await waitFor(() => {
+      expect(within(modal).getByText('¡Enlace copiado!')).toBeInTheDocument();
+    });
+    expect(writeTextMock).toHaveBeenCalledWith(
+      `${window.location.origin}/despierta-indumentaria-holistica?producto=despierta-6116-choco-l`
+    );
+
+    const shareMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: shareMock,
+    });
+
+    fireEvent.click(within(modal).getByRole('button', { name: /¡Enlace copiado!/i }));
+
+    await waitFor(() => {
+      expect(within(modal).getByText('¡Enlace compartido!')).toBeInTheDocument();
+    });
+    expect(shareMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        url: `${window.location.origin}/despierta-indumentaria-holistica?producto=despierta-6116-choco-l`,
+      })
+    );
+  }, 15000);
+
+  it('shares product link directly from the ProductCard quick button without opening the modal', async () => {
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: { writeText: writeTextMock },
+    });
+
+    render(<DespiertaIndumentariaHolisticaPage />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /^Compartir SET Top \+ Calza Larga 6116$/i })
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: /Enlace copiado de SET Top \+ Calza Larga 6116/i })
+      ).toBeInTheDocument();
+    });
+    expect(writeTextMock).toHaveBeenCalledWith(
+      `${window.location.origin}/despierta-indumentaria-holistica?producto=despierta-6116-choco-l`
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   }, 15000);
 });

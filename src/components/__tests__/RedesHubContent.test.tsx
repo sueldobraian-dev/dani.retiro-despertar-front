@@ -78,24 +78,33 @@ describe('RedesHubContent Component', () => {
     expect(acIgLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('renders mobile rows with icon-only Instagram on the left and Website with name and description on the right, expanding vertically on desktop', () => {
+  it('renders mobile rows with icon-only Instagram on the left and Website with badge, name and description on the right, expanding vertically on desktop', () => {
     render(<RedesHubContent />);
+
+    const nav = screen.getByRole('navigation', { name: /Enlaces oficiales de Retiro Despertar/i });
+    const mobileColumnsHeader = nav.firstElementChild as HTMLElement;
+    expect(mobileColumnsHeader.className).toContain('md:hidden');
+    expect(within(mobileColumnsHeader).getByText('Instagram')).toBeInTheDocument();
+    expect(within(mobileColumnsHeader).getByText('Sitio oficial')).toBeInTheDocument();
 
     const ventureCases = [
       {
         regionName: 'Retiro Despertar',
         igPattern: /@despertar\.retiroholistico/i,
         webPattern: /Web Oficial Retiro Despertar/i,
+        badgeText: 'Web Oficial',
       },
       {
         regionName: 'Despierta Indumentaria Holística',
         igPattern: /@despierta\.ropa/i,
         webPattern: /Catálogo Despierta Indumentaria Holística/i,
+        badgeText: 'Catálogo',
       },
       {
         regionName: 'ACinturones',
         igPattern: /@ac\.cinturonesarg/i,
         webPattern: /Web Mayorista ACinturones/i,
+        badgeText: 'Web Mayorista',
       },
     ];
 
@@ -125,10 +134,13 @@ describe('RedesHubContent Component', () => {
       expect(webLink.className).toContain('order-2');
       expect(webLink.className).toContain('md:order-1');
       expect(webLink.className).toContain('flex-1');
+      expect(webLink.querySelector('.hidden.md\\:block')).not.toBeNull();
 
+      const webBadge = within(webLink).getByText(venture.badgeText);
       const webHeading = within(webLink).getByRole('heading', { level: 2 });
       const webDescription = webLink.querySelector('p');
       expect(webDescription).not.toBeNull();
+      expect(webBadge.closest('.sr-only')).toBeNull();
       expect(webHeading.closest('.sr-only')).toBeNull();
       expect(webDescription!.closest('.sr-only')).toBeNull();
     }

@@ -1,18 +1,21 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Maximize2,
   Minus,
   Plus,
+  Share2,
   ShoppingBag,
   Sparkles,
   Tag,
 } from 'lucide-react';
 import { buildIndumentariaImageUrl, formatPriceArs } from '@/lib/cloudinaryIndumentaria';
+import { shareProductLink } from '@/lib/indumentariaCatalog';
 import type { IndumentariaItem, IndumentariaLine } from '@/types/indumentaria';
 
 interface ProductCardProps {
@@ -40,7 +43,17 @@ export default function ProductCard({
   onUpdateQuantity,
 }: ProductCardProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [shareFeedback, setShareFeedback] = useState<'idle' | 'copied' | 'shared'>('idle');
   const touchStartX = useRef<number | null>(null);
+  const shareTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (shareTimeoutRef.current) {
+        clearTimeout(shareTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const hasCarousel = item.images.length > 1;
   const currentImage = item.images[activeIndex] ?? item.primaryImage;
@@ -80,6 +93,23 @@ export default function ProductCard({
       setActiveIndex((prev) => (prev - 1 + item.images.length) % item.images.length);
     }
   };
+
+  const handleShare = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const result = await shareProductLink(item);
+    if (result !== 'copied' && result !== 'shared') return;
+
+    setShareFeedback(result);
+    if (shareTimeoutRef.current) {
+      clearTimeout(shareTimeoutRef.current);
+    }
+    shareTimeoutRef.current = setTimeout(() => {
+      setShareFeedback('idle');
+      shareTimeoutRef.current = null;
+    }, 2500);
+  };
+
+  const isShareSuccess = shareFeedback === 'copied' || shareFeedback === 'shared';
 
   return (
     <article className="group bg-white rounded-2xl border border-stone-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col">
@@ -171,9 +201,8 @@ export default function ProductCard({
                         setActiveIndex(idx);
                       }}
                       aria-label={`Ver foto ${idx + 1} de ${item.name}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === activeIndex ? 'w-3.5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'
-                      }`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === activeIndex ? 'w-3.5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'
+                        }`}
                     />
                   ))}
                 </div>
@@ -212,11 +241,10 @@ export default function ProductCard({
           <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs text-stone-500">
             <span className="truncate">{item.variantLabel}</span>
             <span
-              className={`px-1.5 py-0.5 rounded-full shrink-0 ${
-                item.stock === 1
+              className={`px-1.5 py-0.5 rounded-full shrink-0 ${item.stock === 1
                   ? 'bg-amber-50 text-amber-800 border border-amber-200/70'
                   : 'bg-stone-100 text-stone-600'
-              }`}
+                }`}
             >
               {item.stock === 1 ? 'Última u.' : `${item.stock} disp.`}
             </span>
@@ -224,9 +252,27 @@ export default function ProductCard({
         </div>
 
         <div className="pt-2 border-t border-stone-100 space-y-2">
-          <p className="text-base sm:text-lg font-serif font-bold text-stone-800">
-            {formatPriceArs(item.priceArs)}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-base sm:text-lg font-serif font-bold text-stone-800">
+              {formatPriceArs(item.priceArs)}
+            </p>
+            <button
+              type="button"
+              onClick={handleShare}
+              title="Compartir enlace de la prenda"
+              aria-label={isShareSuccess ? `Enlace copiado de ${item.name}` : `Compartir ${item.name}`}
+              className={`w-8 h-8 rounded-xl shrink-0 border flex items-center justify-center transition-colors cursor-pointer ${isShareSuccess
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-stone-50 hover:bg-stone-100 text-stone-600 hover:text-stone-800 border-stone-200'
+                }`}
+            >
+              {isShareSuccess ? (
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
 
           {cartQuantity === 0 ? (
             <button

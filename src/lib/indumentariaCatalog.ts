@@ -301,3 +301,149 @@ export function buildIndumentariaWhatsAppUrl(
 ): string {
   return getWhatsAppUrl(buildIndumentariaWhatsAppMessage(cart, details));
 }
+
+export const PRODUCT_QUERY_PARAM = 'producto';
+
+export type ShareProductResult = 'shared' | 'copied' | 'cancelled' | 'error';
+
+const DEFAULT_CATALOG_ORIGIN = 'https://retiro-despertar.vercel.app';
+const DEFAULT_CATALOG_PATH = '/despierta-indumentaria-holistica';
+
+/**
+ * Builds the public white-label URL slug for a garment without exposing internal supplier prefixes.
+ */
+export function getProductQuerySlug(item: IndumentariaItem): string {
+  return item.id.replace(/^lolelole-/i, `${item.brandSlug}-`).toLowerCase();
+}
+
+const PRODUCT_QUERY_MATCHERS: Array<(item: IndumentariaItem, normalized: string) => boolean> = [
+  (item, normalized) => getProductQuerySlug(item).toLowerCase() === normalized,
+  (item, normalized) => item.id.toLowerCase() === normalized,
+  (item, normalized) => item.code.toLowerCase() === normalized,
+];
+
+/**
+ * Resolves a garment from the `producto` query param using canonical slug, legacy ID, or code.
+ */
+export function findProductByQueryParam(
+  items: IndumentariaItem[],
+  rawParam: string | null | undefined
+): IndumentariaItem | null {
+  const trimmed = rawParam?.trim();
+  if (!trimmed) return null;
+
+  const normalized = trimmed.toLowerCase();
+  for (const matcher of PRODUCT_QUERY_MATCHERS) {
+    const match = items.find((item) => matcher(item, normalized));
+    if (match) return match;
+  }
+
+  return null;
+}
+
+/**
+ * Builds the relative URL preserving unrelated query params and hash while toggling `producto`.
+ */
+export function buildProductUrlWithParams(
+  currentHref: string,
+  item: IndumentariaItem | null
+): string {
+  const url = new URL(currentHref, DEFAULT_CATALOG_ORIGIN);
+
+  if (item) {
+    url.searchParams.set(PRODUCT_QUERY_PARAM, getProductQuerySlug(item));
+  } else {
+    url.searchParams.delete(PRODUCT_QUERY_PARAM);
+  }
+
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+/**
+ * Builds a clean absolute share URL for a specific garment without UTM or hash noise.
+ */
+export function buildProductShareUrl(item: IndumentariaItem, currentHref?: string): string {
+  const slug = encodeURIComponent(getProductQuerySlug(item));
+  const sourceHref = currentHref ?? (typeof window !== 'undefined' ? window.location.href : '');
+
+  if (sourceHref) {
+    try {
+      const parsed = new URL(sourceHref);
+      return `${parsed.origin}${parsed.pathname}?${PRODUCT_QUERY_PARAM}=${slug}`;
+    } catch {
+      // Fallback to relative path when sourceHref cannot be parsed as an absolute URL
+    }
+  }
+
+  return `${DEFAULT_CATALOG_PATH}?${PRODUCT_QUERY_PARAM}=${slug}`;
+}
+
+/**
+ * Builds the share metadata payload (title, text, and clean URL) for a garment.
+ */
+export function buildProductShareData(
+  item: IndumentariaItem,
+  currentHref?: string
+): { title: string; text: string; url: string } {
+  return {
+    title: `${item.name} | Despierta indumentaria holística`,
+    text: `Mirá esta prenda de Despierta indumentaria holística: ${item.name} (${item.variantLabel}) — ${formatPriceArs(item.priceArs)}`,
+    url: buildProductShareUrl(item, currentHref),
+  };
+}
+
+/**
+ * Shares a garment link via Web Share API when available, falling back to clipboard copy.
+ */
+export async function shareProductLink(
+  item: IndumentariaItem,
+  currentHref?: string
+): Promise<ShareProductResult> {
+  const shareData = buildProductShareData(item, currentHref);
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share(shareData);
+      return 'shared';
+    } catch (error) {
+      if ((error as { name?: string } | null)?.name === 'AbortError') {
+        return 'cancelled';
+      }
+    }
+  }
+
+  if (
+    typeof navigator !== 'undefined' &&
+    navigator.clipboard &&
+    typeof navigator.clipboard.writeText === 'function'
+  ) {
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      return 'copied';
+    } catch {
+      // Continue to legacy execCommand fallback
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    const textarea = document.createElement('textarea');
+    textarea.value = shareData.url;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+
+    try {
+      textarea.select();
+      const copied = document.execCommand('copy');
+      if (copied) return 'copied';
+    } catch {
+      return 'error';
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  return 'error';
+}

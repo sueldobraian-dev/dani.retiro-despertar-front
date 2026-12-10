@@ -1,17 +1,24 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import catalogData from '@/data/indumentaria/catalog.json';
 import {
   addItemToCart,
   buildIndumentariaWhatsAppMessage,
   buildIndumentariaWhatsAppUrl,
+  buildProductShareData,
+  buildProductShareUrl,
+  buildProductUrlWithParams,
   CART_STORAGE_KEY,
   DEFAULT_FILTERS,
   filterAndSortCatalog,
+  findProductByQueryParam,
   getAvailableSizes,
   getCartTotals,
+  getProductQuerySlug,
   loadCartFromStorage,
+  PRODUCT_QUERY_PARAM,
   removeItemFromCart,
   saveCartToStorage,
+  shareProductLink,
   updateCartItemQuantity,
 } from '@/lib/indumentariaCatalog';
 import type { IndumentariaCatalog, IndumentariaItem } from '@/types/indumentaria';
@@ -202,5 +209,144 @@ describe('indumentariaCatalog WhatsApp dispatch formatting', () => {
       deliveryPreference: 'punto-comun',
     });
     expect(emptyMsg).toContain('Despierta indumentaria holística');
+  });
+});
+
+describe('indumentariaCatalog product query params and share helpers', () => {
+  const originalShare = navigator.share;
+  const originalClipboard = navigator.clipboard;
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: originalShare,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: originalClipboard,
+    });
+    vi.restoreAllMocks();
+  });
+
+  it('produces unique white-label slugs for every catalog item without exposing supplier names', () => {
+    const slugs = items.map((item) => getProductQuerySlug(item));
+    expect(new Set(slugs).size).toBe(items.length);
+    expect(slugs.every((slug) => !slug.includes('lolelole'))).toBe(true);
+    expect(getProductQuerySlug(itemStock1)).toBe('despierta-6116-choco-l');
+    expect(getProductQuerySlug(itemStock2)).toBe('k-lipso-r0805');
+  });
+
+  it('resolves items by canonical slug, legacy ID, or product code and ignores invalid values', () => {
+    expect(findProductByQueryParam(items, 'despierta-6116-choco-l')?.id).toBe(itemStock1.id);
+    expect(findProductByQueryParam(items, '  DESPIERTA-6116-CHOCO-L  ')?.id).toBe(itemStock1.id);
+    expect(findProductByQueryParam(items, 'lolelole-6116-choco-l')?.id).toBe(itemStock1.id);
+    expect(findProductByQueryParam(items, 'T0257')?.id).toBe('k-lipso-t0257');
+    expect(findProductByQueryParam(items, '6116')?.id).toBe(itemStock1.id);
+    expect(findProductByQueryParam(items, 'no-existe')).toBeNull();
+    expect(findProductByQueryParam(items, '')).toBeNull();
+    expect(findProductByQueryParam(items, null)).toBeNull();
+  });
+
+  it('updates and clears the producto param while preserving other query params and hash', () => {
+    const withProduct = buildProductUrlWithParams(
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?utm_source=ig#top',
+      itemStock1
+    );
+    expect(withProduct).toBe(
+      `/despierta-indumentaria-holistica?utm_source=ig&${PRODUCT_QUERY_PARAM}=despierta-6116-choco-l#top`
+    );
+
+    const cleared = buildProductUrlWithParams(
+      `https://retiro-despertar.vercel.app${withProduct}`,
+      null
+    );
+    expect(cleared).toBe('/despierta-indumentaria-holistica?utm_source=ig#top');
+  });
+
+  it('builds clean share URL and share metadata without UTM parameters or internal supplier names', () => {
+    const cleanUrl = buildProductShareUrl(
+      itemStock1,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?utm_source=ig&producto=6116#modal'
+    );
+    expect(cleanUrl).toBe(
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?producto=despierta-6116-choco-l'
+    );
+
+    const shareData = buildProductShareData(
+      itemStock1,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?utm_source=ig'
+    );
+    expect(shareData.title).toContain('SET Top + Calza Larga 6116');
+    expect(shareData.text).toContain('Despierta indumentaria holística');
+    expect(shareData.text).not.toMatch(/lolelole/i);
+    expect(shareData.url).toBe(
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?producto=despierta-6116-choco-l'
+    );
+  });
+
+  it('shares via navigator.share, respects AbortError, and falls back to clipboard', async () => {
+    const shareMock = vi.fn().mockResolvedValue(undefined);
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: shareMock,
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: { writeText: writeTextMock },
+    });
+
+    const sharedResult = await shareProductLink(
+      itemStock1,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica'
+    );
+    expect(sharedResult).toBe('shared');
+    expect(shareMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        url: 'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?producto=despierta-6116-choco-l',
+      })
+    );
+    expect(writeTextMock).not.toHaveBeenCalled();
+
+    // User cancels native share -> 'cancelled' without writing clipboard
+    shareMock.mockRejectedValueOnce(Object.assign(new Error('Cancelled'), { name: 'AbortError' }));
+    const cancelledResult = await shareProductLink(
+      itemStock1,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica'
+    );
+    expect(cancelledResult).toBe('cancelled');
+    expect(writeTextMock).not.toHaveBeenCalled();
+
+    // Non-abort error falls back to clipboard
+    shareMock.mockRejectedValueOnce(new Error('Share failed'));
+    const fallbackCopied = await shareProductLink(
+      itemStock1,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica'
+    );
+    expect(fallbackCopied).toBe('copied');
+    expect(writeTextMock).toHaveBeenCalledWith(
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?producto=despierta-6116-choco-l'
+    );
+
+    // No navigator.share -> clipboard directly
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    writeTextMock.mockClear();
+    const directCopied = await shareProductLink(
+      itemStock2,
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica'
+    );
+    expect(directCopied).toBe('copied');
+    expect(writeTextMock).toHaveBeenCalledWith(
+      'https://retiro-despertar.vercel.app/despierta-indumentaria-holistica?producto=k-lipso-r0805'
+    );
   });
 });

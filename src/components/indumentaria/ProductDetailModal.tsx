@@ -1,11 +1,29 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles, X, ZoomIn } from 'lucide-react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Share2,
+  ShoppingBag,
+  Sparkles,
+  X,
+  ZoomIn,
+} from 'lucide-react';
 import { buildIndumentariaImageUrl, formatPriceArs } from '@/lib/cloudinaryIndumentaria';
-import { LINE_LABELS } from '@/lib/indumentariaCatalog';
+import { LINE_LABELS, shareProductLink } from '@/lib/indumentariaCatalog';
 import type { IndumentariaItem } from '@/types/indumentaria';
+
+type ShareFeedbackState = 'idle' | 'copied' | 'shared' | 'error';
+
+const SHARE_FEEDBACK_CONFIG: Record<ShareFeedbackState, { label: string; isSuccess: boolean }> = {
+  idle: { label: 'Compartir prenda', isSuccess: false },
+  copied: { label: '¡Enlace copiado!', isSuccess: true },
+  shared: { label: '¡Enlace compartido!', isSuccess: true },
+  error: { label: 'No se pudo copiar el enlace', isSuccess: false },
+};
 
 interface ProductDetailModalProps {
   item: IndumentariaItem | null;
@@ -26,6 +44,16 @@ export default function ProductDetailModal({
 }: ProductDetailModalProps) {
   const [activeIndex, setActiveIndex] = useState(initialImageIndex);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<ShareFeedbackState>('idle');
+  const shareTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (shareTimeoutRef.current) {
+        clearTimeout(shareTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!item) return;
@@ -33,6 +61,11 @@ export default function ProductDetailModal({
       initialImageIndex >= 0 && initialImageIndex < item.images.length ? initialImageIndex : 0;
     setActiveIndex(boundedIndex);
     setIsFullscreen(false);
+    setShareFeedback('idle');
+    if (shareTimeoutRef.current) {
+      clearTimeout(shareTimeoutRef.current);
+      shareTimeoutRef.current = null;
+    }
   }, [item, initialImageIndex]);
 
   useEffect(() => {
@@ -72,6 +105,22 @@ export default function ProductDetailModal({
     if (item.images.length <= 1) return;
     setActiveIndex((prev) => (prev + 1) % item.images.length);
   };
+
+  const handleShare = async () => {
+    const result = await shareProductLink(item);
+    if (result === 'cancelled') return;
+
+    setShareFeedback(result);
+    if (shareTimeoutRef.current) {
+      clearTimeout(shareTimeoutRef.current);
+    }
+    shareTimeoutRef.current = setTimeout(() => {
+      setShareFeedback('idle');
+      shareTimeoutRef.current = null;
+    }, 2500);
+  };
+
+  const shareUi = SHARE_FEEDBACK_CONFIG[shareFeedback];
 
   return (
     <>
@@ -164,11 +213,10 @@ export default function ProductDetailModal({
                       key={img.publicId}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className={`relative w-14 h-16 shrink-0 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                        isActive
+                      className={`relative w-14 h-16 shrink-0 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${isActive
                           ? 'border-emerald-700 ring-2 ring-emerald-700/20'
                           : 'border-stone-200 opacity-70 hover:opacity-100'
-                      }`}
+                        }`}
                       aria-label={`Ver foto ${idx + 1} de ${item.name}`}
                     >
                       <Image
@@ -226,24 +274,42 @@ export default function ProductDetailModal({
               </div>
             </div>
 
-            <button
-              type="button"
-              disabled={isMaxStock}
-              onClick={() => {
-                onAddToCart(item);
-                onClose();
-              }}
-              className="w-full py-3.5 px-5 bg-emerald-700 hover:bg-emerald-800 disabled:bg-stone-300 disabled:cursor-not-allowed text-stone-50 rounded-2xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-            >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {isMaxStock
-                  ? 'Ya agregaste el máximo disponible'
-                  : cartQuantity > 0
-                    ? `Sumar otra unidad (${cartQuantity} en tu lista)`
-                    : 'Agregar a mi lista'}
-              </span>
-            </button>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                disabled={isMaxStock}
+                onClick={() => {
+                  onAddToCart(item);
+                  onClose();
+                }}
+                className="w-full py-3.5 px-5 bg-emerald-700 hover:bg-emerald-800 disabled:bg-stone-300 disabled:cursor-not-allowed text-stone-50 rounded-2xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  {isMaxStock
+                    ? 'Ya agregaste el máximo disponible'
+                    : cartQuantity > 0
+                      ? `Sumar otra unidad (${cartQuantity} en tu lista)`
+                      : 'Agregar a mi lista'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                className={`w-full py-3 px-5 rounded-2xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 border cursor-pointer ${shareUi.isSuccess
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-stone-100 hover:bg-stone-200/80 text-stone-800 border-stone-200'
+                  }`}
+              >
+                {shareUi.isSuccess ? (
+                  <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+                ) : (
+                  <Share2 className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span aria-live="polite">{shareUi.label}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

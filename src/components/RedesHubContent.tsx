@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {
   Instagram,
   ExternalLink,
+  ArrowUpRight,
   Share2,
   Check,
   Sparkles,
@@ -27,8 +28,8 @@ interface CategoryVisualConfig {
 const CATEGORY_VISUAL_STRATEGY: Record<SocialLinkCategory, CategoryVisualConfig> = {
   website: {
     renderLeadingVisual: () => (
-      <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-emerald-800 text-stone-50 flex items-center justify-center shadow-sm shrink-0">
-        <DespertarIcon className="w-5 h-5 md:w-7 md:h-7" />
+      <div className="w-14 h-14 rounded-2xl bg-emerald-800 text-stone-50 flex items-center justify-center shadow-sm shrink-0">
+        <DespertarIcon className="w-7 h-7" />
       </div>
     ),
     cardAccentClass:
@@ -37,13 +38,13 @@ const CATEGORY_VISUAL_STRATEGY: Record<SocialLinkCategory, CategoryVisualConfig>
   },
   catalog: {
     renderLeadingVisual: () => (
-      <div className="relative w-10 h-10 md:w-14 md:h-14 aspect-square rounded-xl md:rounded-2xl overflow-hidden border border-stone-200/80 bg-amber-50/40 shadow-sm shrink-0">
+      <div className="relative w-14 h-14 aspect-square rounded-2xl overflow-hidden border border-stone-200/80 bg-amber-50/40 shadow-sm shrink-0">
         <Image
           src="/images/indumentaria/logo-despierta.jpg"
           alt="Logo Despierta Indumentaria"
           className="object-cover"
           fill
-          sizes="(max-width: 768px) 40px, 56px"
+          sizes="56px"
         />
       </div>
     ),
@@ -53,8 +54,8 @@ const CATEGORY_VISUAL_STRATEGY: Record<SocialLinkCategory, CategoryVisualConfig>
   },
   wholesale: {
     renderLeadingVisual: () => (
-      <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-stone-800 text-amber-100 flex items-center justify-center shadow-sm shrink-0">
-        <Store className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+      <div className="w-14 h-14 rounded-2xl bg-stone-800 text-amber-100 flex items-center justify-center shadow-sm shrink-0">
+        <Store className="w-6 h-6" aria-hidden="true" />
       </div>
     ),
     cardAccentClass:
@@ -143,8 +144,12 @@ export default function RedesHubContent() {
         href={finalHref}
         target={item.isExternal ? '_blank' : undefined}
         rel={item.isExternal ? 'noopener noreferrer' : undefined}
-        className={`group flex items-center justify-center md:justify-start md:gap-4 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square md:w-full md:h-auto md:aspect-auto p-3 md:p-4 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md shrink-0 order-1 md:order-2 ${visual.cardAccentClass}`}
+        className={`relative group flex items-center justify-center md:justify-start md:gap-4 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square md:w-full md:h-auto md:aspect-auto p-3 md:p-4 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md active:scale-[0.97] shrink-0 order-1 md:order-2 ${visual.cardAccentClass}`}
       >
+        <ArrowUpRight
+          className="w-3.5 h-3.5 opacity-60 absolute top-1.5 right-1.5 md:hidden"
+          aria-hidden="true"
+        />
         <Instagram className="w-8 h-8 sm:w-9 sm:h-9 md:hidden" aria-hidden="true" />
         <div className="hidden md:block shrink-0">{visual.renderLeadingVisual()}</div>
 
@@ -179,19 +184,23 @@ export default function RedesHubContent() {
         href={finalHref}
         target={item.isExternal ? '_blank' : undefined}
         rel={item.isExternal ? 'noopener noreferrer' : undefined}
-        className={`group flex items-center gap-3 md:gap-4 flex-1 min-w-0 md:w-full p-3 md:p-4 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md order-2 md:order-1 ${visual.cardAccentClass}`}
+        className={`group flex items-center gap-3 md:gap-4 flex-1 min-w-0 md:w-full p-3 md:p-4 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md active:scale-[0.99] order-2 md:order-1 ${visual.cardAccentClass}`}
       >
-        {visual.renderLeadingVisual()}
+        <div className="hidden md:block shrink-0">{visual.renderLeadingVisual()}</div>
 
         <div className="flex-1 min-w-0 text-left">
-          <div className="sr-only md:not-sr-only md:flex md:items-center md:gap-2 md:flex-wrap">
+          <div className="flex items-center justify-between gap-2">
             <span
-              className={`inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${visual.badgeClass}`}
+              className={`inline-block text-[10px] md:text-[11px] font-semibold uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-full border ${visual.badgeClass}`}
             >
               {item.badge}
             </span>
+            <ArrowUpRight
+              className="w-4 h-4 text-stone-400 group-hover:text-emerald-700 transition-colors shrink-0 md:hidden"
+              aria-hidden="true"
+            />
           </div>
-          <h2 className="font-serif font-bold text-stone-800 text-sm sm:text-base md:text-lg md:mt-1 group-hover:text-emerald-900 transition-colors leading-snug line-clamp-2 md:truncate">
+          <h2 className="font-serif font-bold text-stone-800 text-sm sm:text-base md:text-lg mt-1 group-hover:text-emerald-900 transition-colors leading-snug line-clamp-2 md:truncate">
             {item.title}
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 line-clamp-2 md:truncate mt-0.5 leading-snug">
@@ -199,8 +208,8 @@ export default function RedesHubContent() {
           </p>
         </div>
 
-        <div className="hidden sm:flex w-8 h-8 md:w-9 md:h-9 rounded-full bg-stone-100 group-hover:bg-emerald-700 text-stone-500 group-hover:text-stone-50 items-center justify-center transition-colors duration-300 shrink-0">
-          <ExternalLink className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
+        <div className="hidden md:flex w-9 h-9 rounded-full bg-stone-100 group-hover:bg-emerald-700 text-stone-500 group-hover:text-stone-50 items-center justify-center transition-colors duration-300 shrink-0">
+          <ExternalLink className="w-4 h-4" aria-hidden="true" />
         </div>
       </a>
     );
@@ -278,6 +287,14 @@ export default function RedesHubContent() {
 
         {/* Emprendimientos en fila compacta en mobile (IG ícono izquierda / Web con nombre y descripción derecha) y tarjetas completas en web */}
         <nav aria-label="Enlaces oficiales de Retiro Despertar" className="space-y-3 md:space-y-3.5">
+          <div
+            aria-hidden="true"
+            className="flex items-center gap-2.5 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-500 md:hidden"
+          >
+            <span className="w-16 sm:w-[72px] shrink-0 text-center">Instagram</span>
+            <span className="flex-1 pl-1 text-left">Sitio oficial</span>
+          </div>
+
           {SOCIAL_VENTURE_GROUPS.map((group) => (
             <section
               key={group.id}

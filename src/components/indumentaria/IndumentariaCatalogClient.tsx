@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -22,12 +22,15 @@ import ProductDetailModal from '@/components/indumentaria/ProductDetailModal';
 import { formatPriceArs } from '@/lib/cloudinaryIndumentaria';
 import {
   addItemToCart,
+  buildProductUrlWithParams,
   DEFAULT_FILTERS,
   filterAndSortCatalog,
+  findProductByQueryParam,
   getAvailableSizes,
   getCartTotals,
   LINE_LABELS,
   loadCartFromStorage,
+  PRODUCT_QUERY_PARAM,
   removeItemFromCart,
   saveCartToStorage,
   updateCartItemQuantity,
@@ -76,6 +79,52 @@ export default function IndumentariaCatalogClient({
     if (!hasHydratedCart.current) return;
     saveCartToStorage(cart);
   }, [cart]);
+
+  const syncProductInUrl = useCallback((item: IndumentariaItem | null) => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = buildProductUrlWithParams(window.location.href, item);
+    const currentRelativeUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentRelativeUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, []);
+
+  const handleOpenDetail = useCallback(
+    (clickedItem: IndumentariaItem, initialIndex = 0) => {
+      setSelectedDetail({ item: clickedItem, initialIndex });
+      syncProductInUrl(clickedItem);
+    },
+    [syncProductInUrl]
+  );
+
+  const handleCloseDetail = useCallback(() => {
+    setSelectedDetail(null);
+    syncProductInUrl(null);
+  }, [syncProductInUrl]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const syncFromUrl = () => {
+      const rawProduct = new URLSearchParams(window.location.search).get(PRODUCT_QUERY_PARAM);
+      if (!rawProduct) {
+        setSelectedDetail(null);
+        return;
+      }
+
+      const matched = findProductByQueryParam(catalog.items, rawProduct);
+      if (!matched) return;
+
+      setSelectedDetail((prev) =>
+        prev?.item.id === matched.id ? prev : { item: matched, initialIndex: 0 }
+      );
+      syncProductInUrl(matched);
+    };
+
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [catalog.items, syncProductInUrl]);
 
   const availableSizes = useMemo(() => getAvailableSizes(catalog.items), [catalog.items]);
   const filteredItems = useMemo(
@@ -213,9 +262,8 @@ export default function IndumentariaCatalogClient({
                   </span>
                 )}
                 <ChevronDown
-                  className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${
-                    isFiltersOpen ? 'rotate-180' : ''
-                  }`}
+                  className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${isFiltersOpen ? 'rotate-180' : ''
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -283,11 +331,10 @@ export default function IndumentariaCatalogClient({
                       type="button"
                       onClick={() => setFilters((prev) => ({ ...prev, line: opt.value }))}
                       aria-pressed={active}
-                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        active
+                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${active
                           ? 'bg-emerald-800 text-stone-50 shadow-sm'
                           : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80'
-                      }`}
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -301,11 +348,10 @@ export default function IndumentariaCatalogClient({
                   type="button"
                   onClick={() => setFilters((prev) => ({ ...prev, category: 'all' }))}
                   aria-pressed={filters.category === 'all'}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer ${
-                    filters.category === 'all'
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer ${filters.category === 'all'
                       ? 'bg-stone-800 text-stone-50'
                       : 'bg-stone-100 text-stone-600 hover:bg-stone-200/80'
-                  }`}
+                    }`}
                 >
                   Todas las categorías
                 </button>
@@ -322,11 +368,10 @@ export default function IndumentariaCatalogClient({
                         }))
                       }
                       aria-pressed={active}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer ${
-                        active
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer ${active
                           ? 'bg-stone-800 text-stone-50'
                           : 'bg-stone-100 text-stone-600 hover:bg-stone-200/80'
-                      }`}
+                        }`}
                     >
                       {cat.label} ({cat.itemCount})
                     </button>
@@ -455,9 +500,7 @@ export default function IndumentariaCatalogClient({
                 item={item}
                 cloudName={cloudName}
                 cartQuantity={cartQuantityById.get(item.id) ?? 0}
-                onOpenDetail={(clickedItem, initialIndex = 0) =>
-                  setSelectedDetail({ item: clickedItem, initialIndex })
-                }
+                onOpenDetail={handleOpenDetail}
                 onAddToCart={handleAddToCart}
                 onUpdateQuantity={handleUpdateQuantity}
               />
@@ -517,7 +560,7 @@ export default function IndumentariaCatalogClient({
         cloudName={cloudName}
         disableEscapeClose={selectedDetail !== null}
         onClose={() => setIsCartOpen(false)}
-        onOpenDetail={(item) => setSelectedDetail({ item, initialIndex: 0 })}
+        onOpenDetail={(item) => handleOpenDetail(item, 0)}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
@@ -529,7 +572,7 @@ export default function IndumentariaCatalogClient({
         cloudName={cloudName}
         initialImageIndex={selectedDetail?.initialIndex ?? 0}
         cartQuantity={selectedDetail ? (cartQuantityById.get(selectedDetail.item.id) ?? 0) : 0}
-        onClose={() => setSelectedDetail(null)}
+        onClose={handleCloseDetail}
         onAddToCart={handleAddToCart}
       />
     </main>
